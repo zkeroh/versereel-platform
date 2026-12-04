@@ -3,14 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes" />
-  <!-- Google Analytics 4 (GA4) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BW1CYXKB7N"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-BW1CYXKB7N');
-  </script>
 
   <title>Xzkero - Porn Comic Free & Uncensored Adult Sex Comics (18+)</title>
   <meta name="description" content="Read free porn comics, sex comics online, adult comics, and uncensored hentai webtoons in English & Spanish on Xzkero." />
@@ -80,7 +72,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet">
 
   <!-- Phosphor Icons -->
-  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
 
   <!-- Google Analytics 4 (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-BW1CYXKB7N"></script>
@@ -92,7 +84,7 @@
   </script>
 
   <!-- ExoClick Ad Provider -->
-  <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js"></script>
+  <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js" onerror="window.__xzkeroAdBlocked = true;"></script>
 
   <!-- Main CSS -->
   <link rel="stylesheet" href="styles/main.css?v=125.0" />
@@ -207,13 +199,24 @@
   <ins class="eas6a97888e6" data-zoneid="6015134"></ins>
 
   <!-- Main Application Root Container -->
-  <div id="app"></div>
+  <div id="app">
+    <div style="min-height: 70vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; color: #f3f4f6;">
+      <div style="font-size: 1.35rem; font-weight: 800; margin-bottom: 8px;">Xzkero</div>
+      <div style="color: #9ca3af; font-size: 0.95rem;">Loading comics... / Cargando cómics...</div>
+      <noscript>
+        <div style="margin-top: 16px; max-width: 440px; padding: 16px; background: rgba(244,63,94,0.14); border: 1px solid rgba(244,63,94,0.45); border-radius: 12px; color: #fecdd3; font-size: 0.9rem; line-height: 1.5;">
+          <strong>JavaScript is required / Se requiere JavaScript</strong><br/>
+          If you are using Opera Mini (Extreme Data Savings), please switch to Standard/Automatic mode or disable AdBlocking/Data Compression to view the catalog.
+        </div>
+      </noscript>
+    </div>
+  </div>
 
   <!-- Primary Application Script Bundle -->
   <script src="js/bundle.js?v=510.0"></script>
 
   <!-- ExoClick Popunder Zone 6015132 (Every Click / Capping Disabled) -->
-  <script async type="application/javascript" src="https://a.exoclick.com/popunder1000.js" data-exo-idzone="6015132" data-exo-capping_enabled="false" data-exo-frequency_period="0" data-exo-frequency_count="99999" data-exo-trigger_method="1"></script>
+  <script async type="application/javascript" src="https://a.exoclick.com/popunder1000.js" onerror="window.__xzkeroAdBlocked = true;" data-exo-idzone="6015132" data-exo-capping_enabled="false" data-exo-frequency_period="0" data-exo-frequency_count="99999" data-exo-trigger_method="1"></script>
 
   <!-- SEO Content & Competitor Discovery Section for Google & Bing -->
   <footer style="max-width: 1200px; margin: 40px auto 20px; padding: 25px 20px; color: #888; font-size: 0.85rem; line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.08);">
@@ -294,6 +297,118 @@
         var observer = new MutationObserver(function() { optimizeImagesSEO(); });
         observer.observe(document.body, { childList: true, subtree: true });
       });
+    })();
+  </script>
+
+  <!-- Friendly AdBlock Detector (Option A: Clean Ad-Slot Cleanup + Reload / Continue Anyway) -->
+  <script>
+    (function() {
+      function hideBrokenAdBoxes() {
+        if (!document.getElementById('xzkero-adblock-hide-css')) {
+          var st = document.createElement('style');
+          st.id = 'xzkero-adblock-hide-css';
+          st.textContent = '.sticky-sidebar, .sidebar-banner-card, ins[data-zoneid] { display: none !important; }';
+          document.head.appendChild(st);
+        }
+        document.querySelectorAll('ins.eas6a97888e37, ins[data-zoneid="6015136"]').forEach(function(el) {
+          if (el.parentElement && el.parentElement.innerText && el.parentElement.innerText.indexOf('SPONSORED VIDEO') !== -1) {
+            el.parentElement.style.display = 'none';
+          }
+        });
+      }
+
+      function showFriendlyAdblockModal() {
+        if (document.getElementById('xzkero-adblock-modal')) return;
+        try {
+          if (sessionStorage.getItem('xzkero_adblock_dismissed') === '1') return;
+        } catch (e) {}
+
+        var lang = (navigator.language || 'en').toLowerCase();
+        var isEs = lang.indexOf('es') === 0;
+        var isPt = lang.indexOf('pt') === 0;
+
+        var title = isEs
+          ? 'Bloqueador de anuncios detectado'
+          : (isPt ? 'Bloqueador de anúncios detectado' : 'AdBlocker Detected');
+
+        var body = isEs
+          ? 'Si notas que la página tarda o algunos elementos no cargan (común en el AdBlock de <strong>Opera</strong>, Brave o uBlock), desactiva el bloqueador para <strong>Xzkero</strong> y recarga para apoyarnos y leer todos los cómics gratis en HD.'
+          : (isPt
+              ? 'Se a página parecer travada ou faltarem elementos (comum no AdBlock do <strong>Opera</strong>, Brave ou uBlock), desative o bloqueador para o <strong>Xzkero</strong> e recarregue para ler os quadrinhos grátis em HD.'
+              : 'If the page seems stuck or parts are missing (common with <strong>Opera</strong> AdBlock, Brave, or uBlock), please disable AdBlocking for <strong>Xzkero</strong> and reload to support free HD comics.');
+
+        var btnReloadTxt = isEs ? 'Ya lo desactivé (Recargar)' : (isPt ? 'Já desativei (Recarregar)' : 'Reload Page');
+        var btnContTxt = isEs ? 'Continuar de todos modos' : (isPt ? 'Continuar mesmo assim' : 'Continue anyway');
+
+        var overlay = document.createElement('div');
+        overlay.id = 'xzkero-adblock-modal';
+        overlay.style.cssText = 'position: fixed; inset: 0; z-index: 999990; background: rgba(5, 7, 15, 0.86); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px;';
+
+        var card = document.createElement('div');
+        card.style.cssText = 'max-width: 430px; width: 100%; background: linear-gradient(145deg, #121726, #0b0e18); border: 1px solid rgba(163, 230, 53, 0.45); border-radius: 16px; padding: 24px 20px; text-align: center; color: #f3f4f6; box-shadow: 0 20px 50px rgba(0,0,0,0.85);';
+        card.innerHTML =
+          '<div style="width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%; background: rgba(163, 230, 53, 0.14); border: 2px solid #a3e635; display: flex; align-items: center; justify-content: center; font-size: 1.5rem;">🛡️</div>' +
+          '<h2 style="font-size: 1.25rem; font-weight: 800; color: #ffffff; margin: 0 0 10px 0;">' + title + '</h2>' +
+          '<p style="font-size: 0.92rem; line-height: 1.55; color: #cbd5e1; margin: 0 0 20px 0;">' + body + '</p>' +
+          '<div style="display: flex; flex-direction: column; gap: 10px;">' +
+            '<button id="xzkero-ab-reload" type="button" style="width: 100%; padding: 12px 16px; border: none; border-radius: 10px; background: linear-gradient(135deg, #a3e635, #84cc16); color: #05070a; font-weight: 800; font-size: 0.98rem; cursor: pointer;">🔄 ' + btnReloadTxt + '</button>' +
+            '<button id="xzkero-ab-continue" type="button" style="width: 100%; padding: 10px 16px; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; background: rgba(255,255,255,0.06); color: #cbd5e1; font-weight: 600; font-size: 0.9rem; cursor: pointer;">' + btnContTxt + '</button>' +
+          '</div>';
+
+        overlay.appendChild(card);
+        document.body.appendChild(overlay);
+
+        document.getElementById('xzkero-ab-reload').onclick = function() {
+          window.location.reload();
+        };
+
+        document.getElementById('xzkero-ab-continue').onclick = function() {
+          try { sessionStorage.setItem('xzkero_adblock_dismissed', '1'); } catch (e) {}
+          if (overlay && overlay.parentNode) overlay.parentNode.removeChild(overlay);
+        };
+      }
+
+      function waitAndShowModal() {
+        // Wait if the +18 age verification modal is currently open so they never overlap
+        var ageModal = document.querySelector('.modal-backdrop');
+        if (ageModal) {
+          setTimeout(waitAndShowModal, 400);
+          return;
+        }
+        showFriendlyAdblockModal();
+      }
+
+      function detectAdBlock() {
+        var bait = document.createElement('div');
+        bait.className = 'adsbox ad-banner pub_300x250';
+        bait.style.cssText = 'width: 1px; height: 1px; position: absolute; left: -9999px; top: -9999px;';
+        bait.innerHTML = '&nbsp;';
+        document.body.appendChild(bait);
+
+        setTimeout(function() {
+          var baitHidden = false;
+          try {
+            var cs = window.getComputedStyle ? window.getComputedStyle(bait) : null;
+            if (bait.offsetHeight === 0 || (cs && (cs.display === 'none' || cs.visibility === 'hidden'))) {
+              baitHidden = true;
+            }
+          } catch (e) {}
+          if (bait && bait.parentNode) bait.parentNode.removeChild(bait);
+
+          if (window.__xzkeroAdBlocked || baitHidden) {
+            hideBrokenAdBoxes();
+            var obs = new MutationObserver(hideBrokenAdBoxes);
+            obs.observe(document.body, { childList: true, subtree: true });
+            waitAndShowModal();
+          }
+        }, 1400);
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', detectAdBlock);
+      } else {
+        detectAdBlock();
+      }
     })();
   </script>
 </body>
