@@ -38,6 +38,49 @@
       previewLimit: 999,
       downloadUrl: "assets/SM01.jpg",
       thumbnail: "assets/SM01.jpg",
+      chapters: [
+        {
+          part: 1,
+          title: "1 . Part 1",
+          shortTitle: "Part 1",
+          thumbnail: "assets/SM01.jpg",
+          date: "Nov 2026",
+          views: 2110,
+          isNew: false,
+          pages: [
+            'assets/SM01.jpg',
+            'assets/SM02.jpg',
+            'assets/SM03.jpg',
+            'assets/SM04.jpg',
+            'assets/SM05.jpg',
+            'assets/SM06.jpg',
+            'assets/SM07.jpg',
+            'assets/SM08.jpg',
+            'assets/SM09.jpg',
+            'assets/SM10.jpg',
+            'assets/SM11.jpg',
+            'assets/SM12.jpg'
+          ]
+        },
+        {
+          part: 2,
+          title: "2 . Part 2",
+          shortTitle: "Part 2",
+          thumbnail: "assets/SM202.jpg",
+          date: "New",
+          views: 1240,
+          isNew: true,
+          pages: [
+            'assets/SM202.jpg',
+            'assets/SM203.jpg',
+            'assets/SM204.jpg',
+            'assets/SM205.jpg',
+            'assets/SM206.jpg',
+            'assets/SM207.jpg',
+            'assets/SM208.jpg'
+          ]
+        }
+      ],
       pages: [
         'assets/SM01.jpg',
         'assets/SM02.jpg',
@@ -857,16 +900,26 @@
 
   // 3. Dedicated Mobile-Optimized Full-Page Comic Reader Component
   // 3. Full-Screen Mobile-Optimized Comic Reader Overlay Component
-function openFullpageComicReader(item) {
+function openFullpageComicReader(item, chapterIndex = null) {
     try {
       localStorage.setItem('pending_unlock_comic', item.id);
     } catch (e) {}
 
     if (window.appInstance) {
       window.appInstance.activeComic = item;
+      const hasChapters = Array.isArray(item.chapters) && item.chapters.length > 0;
+      if (hasChapters && chapterIndex !== null && chapterIndex >= 0 && chapterIndex < item.chapters.length) {
+        window.appInstance.activeChapterIndex = chapterIndex;
+      } else {
+        window.appInstance.activeChapterIndex = null;
+      }
       window.appInstance.currentPageIndex = 0;
-      if (!window.location.search.includes('comic=' + item.id)) {
-        history.pushState({}, '', '?comic=' + item.id);
+
+      const targetSearch = (hasChapters && window.appInstance.activeChapterIndex !== null)
+        ? `?comic=${item.id}&part=${window.appInstance.activeChapterIndex + 1}`
+        : `?comic=${item.id}`;
+      if (window.location.search !== targetSearch) {
+        history.pushState({}, '', targetSearch);
       }
       window.appInstance.render();
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1698,6 +1751,7 @@ function openFullpageComicReader(item) {
     constructor() {
       window.appInstance = this;
       this.activeComic = null;
+      this.activeChapterIndex = null;
       this.readerMode = 'webtoon';
       this.currentPageIndex = 0;
       this.zoomLevel = 100;
@@ -1789,6 +1843,13 @@ function openFullpageComicReader(item) {
 
           if (item.type === 'comic') {
             this.activeComic = item;
+            const partParam = parseInt(params.get('part'), 10);
+            if (Array.isArray(item.chapters) && item.chapters.length > 0 && !isNaN(partParam) && partParam >= 1 && partParam <= item.chapters.length) {
+              this.activeChapterIndex = partParam - 1;
+            } else {
+              this.activeChapterIndex = null;
+            }
+            this.currentPageIndex = 0;
             this.render();
           } else {
             createVideoPlayerModal(item, () => this.render());
@@ -1796,6 +1857,7 @@ function openFullpageComicReader(item) {
         }
       } else {
         this.activeComic = null;
+        this.activeChapterIndex = null;
         this.render();
       }
     }
@@ -1974,25 +2036,37 @@ function openFullpageComicReader(item) {
                   <p style="font-size: 0.95rem; margin-top: 0.25rem;">Use Creator Studio to publish your first comic or video.</p>
                 </div>
               ` : filtered.map(item => `
-                <a href="?comic=${item.id}" class="media-card" data-id="${item.id}" style="text-decoration: none; color: inherit; display: block;">
-                  <div class="card-thumb-wrapper">
-                    <img src="${item.thumbnail}" class="card-thumb" alt="${item.title}" />
-                    <div class="card-badge-top">
-                      <span class="media-badge ${item.type}">${item.type.toUpperCase()}</span>
-                      <span class="price-tag" style="background: rgba(168,85,247,0.25); color: #c084fc; border: 1px solid rgba(168,85,247,0.4); font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px;">
-                        ${item.language === 'en' ? '🇺🇸 EN' : (item.language === 'pt' ? '🇧🇷 PT' : (item.language === 'es' ? '🇪🇸 ES' : '🌐 ALL'))}
-                      </span>
+                <div class="media-card" data-id="${item.id}">
+                  <a href="?comic=${item.id}" class="card-main-link" data-id="${item.id}" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1;">
+                    <div class="card-thumb-wrapper">
+                      <img src="${item.thumbnail}" class="card-thumb" alt="${item.title}" />
+                      <div class="card-badge-top">
+                        <span class="media-badge ${item.type}">${item.type.toUpperCase()}</span>
+                        <span class="price-tag" style="background: rgba(168,85,247,0.25); color: #c084fc; border: 1px solid rgba(168,85,247,0.4); font-size: 0.72rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; display: inline-flex; align-items: center; gap: 3px;">
+                          ${item.language === 'en' ? '🇺🇸 EN' : (item.language === 'pt' ? '🇧🇷 PT' : (item.language === 'es' ? '🇪🇸 ES' : '🌐 ALL'))}
+                        </span>
+                      </div>
                     </div>
-                  </div>
-                  <div class="card-body">
-                    <h3 class="card-title">${item.title}</h3>
-                    <p class="card-desc">${item.description}</p>
-                    <div class="card-footer">
-                      <span><i class="ph-user"></i> ${item.author}</span>
-                      <span><i class="ph-eye"></i> ${(item.views || 0).toLocaleString()}</span>
+                    <div class="card-body">
+                      <h3 class="card-title">${item.title}</h3>
+                      <p class="card-desc">${item.description}</p>
+                      <div class="card-footer">
+                        <span><i class="ph-user"></i> ${item.author}</span>
+                        <span><i class="ph-eye"></i> ${(item.views || 0).toLocaleString()}</span>
+                      </div>
                     </div>
-                  </div>
-                </a>
+                  </a>
+                  ${(Array.isArray(item.chapters) && item.chapters.length > 0) ? `
+                    <div class="card-chapters-list">
+                      ${item.chapters.slice().reverse().map(ch => `
+                        <a href="?comic=${item.id}&part=${ch.part}" class="card-chapter-row" data-id="${item.id}" data-part="${ch.part}">
+                          <span class="card-chapter-name">${ch.title}</span>
+                          ${ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : ''}
+                        </a>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
               `).join('')}
             </div>
           </div>
@@ -2034,7 +2108,7 @@ function openFullpageComicReader(item) {
               if (!matchTitle && !matchDesc && !matchGenre && !matchAuthor && !matchTags) matches = false;
             }
             
-            card.style.display = matches ? 'block' : 'none';
+            card.style.display = matches ? '' : 'none';
           });
         };
       }
@@ -2079,46 +2153,61 @@ function openFullpageComicReader(item) {
         };
       }
 
-      root.querySelectorAll('.media-card').forEach(card => {
-        card.onclick = (e) => {
-          const id = card.dataset.id;
-          const item = store.getItems().find(i => i.id === id);
-          const isPurchasedVIP = item && item.isPaid && store.isItemUnlocked(item.id);
+      const fireCardPopunder = (e, item) => {
+        const isPurchasedVIP = item && item.isPaid && store.isItemUnlocked(item.id);
+        if (!isPurchasedVIP) {
+          try {
+            document.cookie = "zone-cap-6015132=; expires=Thu, 01 Jan 1970 00:00:01 GMT; path=/";
+            if (window.popMagic) window.popMagic.open_count = 0;
+          } catch (err) {}
 
-          // Fire popunder for all free content & preview users; only keep paid/approved buyers ad-free!
-          if (!isPurchasedVIP) {
+          var popFired = false;
+          if (window.popMagic && typeof window.popMagic.getPopMethod === 'function') {
             try {
-              document.cookie = "zone-cap-6015132=; expires=Thu, 01 Jan 1970 00:00:01 GMT; path=/";
-              if (window.popMagic) window.popMagic.open_count = 0;
+              var popMethod = window.popMagic.getPopMethod(window.popMagic.browser);
+              if (typeof popMethod === 'function') {
+                popMethod(e);
+                popFired = true;
+                setTimeout(function() { window.focus(); }, 30);
+              }
             } catch (err) {}
-
-            var popFired = false;
-            if (window.popMagic && typeof window.popMagic.getPopMethod === 'function') {
-              try {
-                var popMethod = window.popMagic.getPopMethod(window.popMagic.browser);
-                if (typeof popMethod === 'function') {
-                  popMethod(e);
-                  popFired = true;
-                  setTimeout(function() { window.focus(); }, 30);
-                }
-              } catch (err) {}
-            }
-            
-            if (!popFired) {
-              try {
-                var popUrl = "https://syndication.exoclick.com/splash.php?idzone=6015132&type=8&p=" + encodeURIComponent(window.location.href);
-                var popWin = window.open(popUrl, '_blank');
-                if (popWin) {
-                  popWin.blur();
-                  window.focus();
-                }
-              } catch (err) {}
-            }
           }
+          
+          if (!popFired) {
+            try {
+              var popUrl = "https://syndication.exoclick.com/splash.php?idzone=6015132&type=8&p=" + encodeURIComponent(window.location.href);
+              var popWin = window.open(popUrl, '_blank');
+              if (popWin) {
+                popWin.blur();
+                window.focus();
+              }
+            } catch (err) {}
+          }
+        }
+      };
 
+      root.querySelectorAll('.card-main-link').forEach(link => {
+        link.onclick = (e) => {
+          const id = link.dataset.id;
+          const item = store.getItems().find(i => i.id === id);
+          fireCardPopunder(e, item);
           e.preventDefault();
           if (item) {
-            openFullpageComicReader(item);
+            openFullpageComicReader(item, null);
+          }
+        };
+      });
+
+      root.querySelectorAll('.card-chapter-row').forEach(row => {
+        row.onclick = (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+          const id = row.dataset.id;
+          const partNum = parseInt(row.dataset.part, 10) || 1;
+          const item = store.getItems().find(i => i.id === id);
+          fireCardPopunder(e, item);
+          if (item) {
+            openFullpageComicReader(item, partNum - 1);
           }
         };
       });
@@ -2135,8 +2224,173 @@ function openFullpageComicReader(item) {
     }
 
     
+    renderComicChaptersPage(item) {
+      const chapters = Array.isArray(item.chapters) ? item.chapters : [];
+      const isPurchasedVIP = item.isPaid && store.isItemUnlocked(item.id);
+      const showAds = !isPurchasedVIP;
+      const isPt = item.language === 'pt' || (Array.isArray(item.language) && item.language.includes('pt'));
+      const isEn = item.language === 'en' || item.language === 'all' || (Array.isArray(item.language) && (item.language.includes('en') || item.language.includes('all')));
+
+      const txtCatalog = isPt ? 'Catálogo' : (isEn ? 'Catalog' : 'Catálogo');
+      const txtChapters = isPt ? 'Capítulos' : (isEn ? 'Chapters' : 'Capítulos');
+      const txtPagesWord = isPt ? 'páginas' : (isEn ? 'pages' : 'páginas');
+      const txtReadLatest = isPt ? 'Ler Parte' : (isEn ? 'Read Part' : 'Leer Parte');
+
+      const latestChapter = chapters[chapters.length - 1];
+
+      return `
+        <div class="chapters-hub-page" style="min-height: 100vh; background: var(--bg-dark); color: var(--text-main); position: relative; padding-bottom: 60px;">
+          ${showAds ? '<ins class="eas6a97888e6" data-zoneid="6015134"></ins>' : ''}
+
+          <!-- Top Bar -->
+          <header class="reader-navbar" style="position: sticky; top: 0; z-index: 100; background: rgba(9, 10, 16, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div class="reader-title-area" style="display: flex; align-items: center; gap: 0.85rem;">
+              <button class="btn-secondary" id="chapters-back-catalog-btn" style="padding: 0.4rem 0.85rem; font-size: 0.88rem; font-weight: 700; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); cursor: pointer;">
+                <i class="ph-caret-left-bold"></i> ${txtCatalog}
+              </button>
+              <span class="reader-comic-title" style="color: #fff; font-size: 1.1rem; font-weight: 800;">${item.title}</span>
+            </div>
+
+            <button type="button" id="chapters-close-x-btn" style="background: rgba(244,63,94,0.2); border: 1px solid var(--rose); color: var(--rose); width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer;" title="${txtCatalog}">
+              &times;
+            </button>
+          </header>
+
+          <div class="chapters-hub-container">
+            <!-- Comic Info Hero -->
+            <div class="chapters-hero-box">
+              <img src="${item.thumbnail}" alt="${item.title}" class="chapters-hero-cover" />
+              <div style="flex: 1 1 260px;">
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
+                  <span class="media-badge comic">${item.type.toUpperCase()}</span>
+                  <span class="price-tag" style="background: rgba(168,85,247,0.25); color: #c084fc; border: 1px solid rgba(168,85,247,0.4); font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; font-weight: 700;">
+                    ${item.language === 'en' ? '🇺🇸 EN' : (item.language === 'pt' ? '🇧🇷 PT' : (item.language === 'es' ? '🇪🇸 ES' : '🌐 ALL'))}
+                  </span>
+                  <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">${item.genre || 'Comic'} • ${item.author || 'Zkero'}</span>
+                </div>
+                <h1 style="font-size: 1.65rem; font-weight: 900; color: #fff; margin: 0 0 0.5rem 0;">${item.title}</h1>
+                <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 1rem;">${item.description}</p>
+                ${latestChapter ? `
+                  <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                    <button type="button" class="btn-primary hub-open-part-btn" data-part="${latestChapter.part}" style="padding: 0.65rem 1.2rem; font-size: 0.92rem; font-weight: 800; cursor: pointer;">
+                      <i class="ph-book-open-bold"></i> ${txtReadLatest} ${latestChapter.part} (${latestChapter.pages.length} ${txtPagesWord})
+                    </button>
+                    <button type="button" class="btn-secondary hub-open-part-btn" data-part="1" style="padding: 0.65rem 1.1rem; font-size: 0.9rem; font-weight: 700; cursor: pointer;">
+                      ${txtReadLatest} 1
+                    </button>
+                  </div>
+                ` : ''}
+              </div>
+            </div>
+
+            ${showAds ? `
+              <div style="width: 100%; max-width: 900px; margin: 0 auto 1.75rem auto; text-align: center;">
+                <span style="font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block;">SPONSORED BANNERS</span>
+                <div style="display: flex; align-items: center; justify-content: center; gap: 1.25rem; flex-wrap: wrap;">
+                  <div style="flex: 1 1 300px; max-width: 320px; overflow: hidden; background: rgba(0,0,0,0.3); padding: 0.5rem; border-radius: 10px; border: 1px solid rgba(163,230,53,0.2);">
+                    <ins class="eas6a97888e2" data-zoneid="6014788"></ins>
+                  </div>
+                  <div style="flex: 1 1 300px; max-width: 320px; overflow: hidden; background: rgba(0,0,0,0.3); padding: 0.5rem; border-radius: 10px; border: 1px solid rgba(163,230,53,0.2);">
+                    <ins class="eas6a97888e2" data-zoneid="6014788"></ins>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+
+            <!-- Chapters List Header -->
+            <div class="chapters-section-header">
+              <span class="chapters-section-dot"></span>
+              <h2 style="font-size: 1.25rem; font-weight: 800; color: #fff; margin: 0;">${txtChapters}</h2>
+              <span style="font-size: 0.95rem; font-weight: 700; color: var(--text-muted);">${chapters.length}</span>
+              <div class="chapters-section-line"></div>
+            </div>
+
+            <!-- Chapters Cards Grid (Newest First) -->
+            <div class="chapters-grid">
+              ${chapters.slice().reverse().map(ch => `
+                <a href="?comic=${item.id}&part=${ch.part}" class="chapter-hub-card" data-part="${ch.part}">
+                  <div class="chapter-hub-thumb-wrap">
+                    <img src="${ch.thumbnail}" alt="${item.title} ${ch.title}" class="chapter-hub-thumb" />
+                    <span class="chapter-pages-badge">${ch.pages.length} ${txtPagesWord}</span>
+                    <div class="chapter-hub-overlay">
+                      <span class="chapter-hub-title">${ch.title}</span>
+                      ${ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : ''}
+                    </div>
+                  </div>
+                  <div class="chapter-hub-meta">
+                    <span>${ch.date || ''}</span>
+                    <span><i class="ph-eye"></i> ${(ch.views || 0).toLocaleString()}</span>
+                  </div>
+                </a>
+              `).join('')}
+            </div>
+
+            <!-- Social Follow Block -->
+            <div class="social-share-block" style="width: 100%; max-width: 600px; margin: 2.5rem auto 0 auto; background: rgba(0,0,0,0.5); border: 1px solid rgba(163,230,53,0.35); border-radius: 14px; padding: 1.25rem; text-align: center; backdrop-filter: blur(8px);">
+              <h4 style="color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                <i class="ph-heart-bold" style="color: var(--primary); font-size: 1.2rem;"></i> ${isEn ? 'Follow me on social media:' : 'Sígueme en mis redes sociales:'}
+              </h4>
+              <div style="display: flex; align-items: center; justify-content: center; gap: 0.65rem; flex-wrap: wrap;">
+                <a href="https://patreon.com/zkero" target="_blank" rel="noopener noreferrer" style="color: #ff424d; background: rgba(255,66,77,0.18); border: 1px solid rgba(255,66,77,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+                  <i class="ph-patreon-logo-bold" style="font-size: 1.1rem;"></i> Patreon
+                </a>
+                <a href="https://x.com/hZkeroh" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+                  <i class="ph-twitter-logo-bold" style="font-size: 1.1rem;"></i> X (Twitter)
+                </a>
+                <a href="https://www.facebook.com/xzkero/" target="_blank" rel="noopener noreferrer" style="color: #1877f2; background: rgba(24,119,242,0.18); border: 1px solid rgba(24,119,242,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+                  <i class="ph-facebook-logo-bold" style="font-size: 1.1rem;"></i> Facebook
+                </a>
+                <a href="https://t.me/+BSvUHl0KQUg0NzMx" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; background: rgba(14,165,233,0.18); border: 1px solid rgba(14,165,233,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+                  <i class="ph-telegram-logo-bold" style="font-size: 1.1rem;"></i> Telegram
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    attachComicChaptersEvents(root, item) {
+      const goBackToCatalog = () => {
+        this.activeComic = null;
+        this.activeChapterIndex = null;
+        if (window.location.search.includes('comic=')) {
+          history.pushState({}, '', window.location.pathname);
+        }
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      const backBtn = root.querySelector('#chapters-back-catalog-btn');
+      if (backBtn) backBtn.onclick = goBackToCatalog;
+      const closeBtn = root.querySelector('#chapters-close-x-btn');
+      if (closeBtn) closeBtn.onclick = goBackToCatalog;
+
+      root.querySelectorAll('.chapter-hub-card, .hub-open-part-btn').forEach(el => {
+        el.onclick = (e) => {
+          e.preventDefault();
+          const partNum = parseInt(el.dataset.part, 10) || 1;
+          openFullpageComicReader(item, partNum - 1);
+        };
+      });
+
+      const isPurchasedVIP = item.isPaid && store.isItemUnlocked(item.id);
+      if (!isPurchasedVIP) {
+        const triggerHubAds = () => {
+          try { (window.AdProvider = window.AdProvider || []).push({"serve": {}}); } catch (e) {}
+        };
+        setTimeout(triggerHubAds, 150);
+        setTimeout(triggerHubAds, 600);
+      }
+    }
+
     renderStandaloneComicPage(item) {
-      const pages = Array.isArray(item.pages) ? item.pages : [item.pages || item.thumbnail];
+      const hasChapters = Array.isArray(item.chapters) && item.chapters.length > 0;
+      const activeChapterIdx = hasChapters
+        ? ((this.activeChapterIndex !== null && this.activeChapterIndex >= 0 && this.activeChapterIndex < item.chapters.length) ? this.activeChapterIndex : 0)
+        : 0;
+      const activeChapter = hasChapters ? item.chapters[activeChapterIdx] : null;
+      const pages = activeChapter ? activeChapter.pages : (Array.isArray(item.pages) ? item.pages : [item.pages || item.thumbnail]);
       const previewLimit = item.previewLimit || 15;
       const isLocked = item.isPaid && !store.isItemUnlocked(item.id);
       const isPurchasedVIP = item.isPaid && store.isItemUnlocked(item.id);
@@ -2284,15 +2538,22 @@ function openFullpageComicReader(item) {
           ${showAds ? '<ins class="eas6a97888e6" data-zoneid="6015134"></ins>' : ''}
 
           <!-- Top Reader Navbar -->
-          <header class="reader-navbar" style="position: sticky; top: 0; z-index: 100; background: rgba(9, 10, 16, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.25rem;">
-            <div class="reader-title-area" style="display: flex; align-items: center; gap: 0.85rem;">
+          <header class="reader-navbar" style="position: sticky; top: 0; z-index: 100; background: rgba(9, 10, 16, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div class="reader-title-area" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
               <button class="btn-secondary" id="back-to-catalog-btn" style="padding: 0.4rem 0.85rem; font-size: 0.88rem; font-weight: 700; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); cursor: pointer;">
-                <i class="ph-caret-left-bold"></i> ${txtCatalog}
+                <i class="ph-caret-left-bold"></i> ${hasChapters ? (isEn ? 'Chapters' : 'Capítulos') : txtCatalog}
               </button>
-              <span class="reader-comic-title" style="color: #fff; font-size: 1.1rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px;">${item.title}</span>
+              <span class="reader-comic-title" style="color: #fff; font-size: 1.05rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;">${item.title}</span>
+              ${hasChapters ? `
+                <select id="reader-chapter-select" class="reader-chapter-select" aria-label="Select Part">
+                  ${item.chapters.map((ch, cIdx) => `
+                    <option value="${cIdx}" ${cIdx === activeChapterIdx ? 'selected' : ''}>${ch.shortTitle || ch.title} (${ch.pages.length} ${isEn ? 'pgs' : 'pág'})</option>
+                  `).join('')}
+                </select>
+              ` : ''}
             </div>
 
-              <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-left: auto;">
                 ${!isLocked ? `
                   <a href="${safeDownloadUrl}" download target="_blank" class="btn-secondary top-download-btn" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid var(--emerald); font-size: 0.82rem; padding: 0.4rem 0.75rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; border-radius: var(--radius-md);" title="${txtDownloadHd}">
                     <i class="ph-download-simple"></i> ${txtDownloadHd}
@@ -2407,6 +2668,24 @@ function openFullpageComicReader(item) {
                   `;
                 }).join('')}
 
+                ${hasChapters ? `
+                  <div style="width: 90%; max-width: 600px; margin: 1.5rem auto 0 auto; display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+                    ${activeChapterIdx > 0 ? `
+                      <button type="button" class="btn-secondary reader-switch-chapter-btn" data-chapter-idx="${activeChapterIdx - 1}" style="padding: 0.75rem 1.2rem; font-weight: 700; cursor: pointer;">
+                        <i class="ph-caret-left-bold"></i> ${item.chapters[activeChapterIdx - 1].shortTitle || 'Part ' + activeChapterIdx}
+                      </button>
+                    ` : ''}
+                    <button type="button" class="btn-secondary" id="reader-all-chapters-btn" style="padding: 0.75rem 1.2rem; font-weight: 700; cursor: pointer;">
+                      <i class="ph-list-bullets-bold"></i> ${isEn ? 'All Parts' : 'Ver Partes'}
+                    </button>
+                    ${activeChapterIdx < item.chapters.length - 1 ? `
+                      <button type="button" class="btn-primary reader-switch-chapter-btn" data-chapter-idx="${activeChapterIdx + 1}" style="padding: 0.75rem 1.35rem; font-weight: 800; cursor: pointer;">
+                        ${item.chapters[activeChapterIdx + 1].shortTitle || 'Part ' + (activeChapterIdx + 2)} <i class="ph-caret-right-bold"></i>
+                      </button>
+                    ` : ''}
+                  </div>
+                ` : ''}
+
                 <!-- Social Follow Block (ONCE AT COMIC END) -->
                 <div class="social-share-block" style="width: 90%; max-width: 600px; margin: 2rem auto 1.5rem auto; background: rgba(0,0,0,0.5); border: 1px solid rgba(163,230,53,0.35); border-radius: 14px; padding: 1.25rem; text-align: center; backdrop-filter: blur(8px);">
                   <h4 style="color: #fff; font-size: 1.05rem; font-weight: 700; margin-bottom: 0.85rem; display: flex; align-items: center; justify-content: center; gap: 0.5rem;">
@@ -2510,8 +2789,11 @@ function openFullpageComicReader(item) {
         setTimeout(purgeAds, 1200);
       }
 
+      const hasChapters = Array.isArray(item.chapters) && item.chapters.length > 0;
+
       const closeStandaloneReader = () => {
         this.activeComic = null;
+        this.activeChapterIndex = null;
         if (window.location.search.includes('comic=')) {
           history.pushState({}, '', window.location.pathname);
         }
@@ -2519,8 +2801,37 @@ function openFullpageComicReader(item) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
 
+      const goToChaptersHub = () => {
+        this.activeChapterIndex = null;
+        history.pushState({}, '', `?comic=${item.id}`);
+        this.render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
       const backBtn = root.querySelector('#back-to-catalog-btn');
-      if (backBtn) backBtn.onclick = closeStandaloneReader;
+      if (backBtn) backBtn.onclick = hasChapters ? goToChaptersHub : closeStandaloneReader;
+
+      const allChaptersBtn = root.querySelector('#reader-all-chapters-btn');
+      if (allChaptersBtn) allChaptersBtn.onclick = goToChaptersHub;
+
+      const chapterSelect = root.querySelector('#reader-chapter-select');
+      if (chapterSelect) {
+        chapterSelect.onchange = (e) => {
+          const idx = parseInt(e.target.value, 10);
+          if (!isNaN(idx)) {
+            openFullpageComicReader(item, idx);
+          }
+        };
+      }
+
+      root.querySelectorAll('.reader-switch-chapter-btn').forEach(btn => {
+        btn.onclick = () => {
+          const idx = parseInt(btn.dataset.chapterIdx, 10);
+          if (!isNaN(idx)) {
+            openFullpageComicReader(item, idx);
+          }
+        };
+      });
 
       const xBtn = root.querySelector('#close-reader-x-btn');
       if (xBtn) xBtn.onclick = closeStandaloneReader;
@@ -2707,8 +3018,14 @@ function openFullpageComicReader(item) {
       if (!root) return;
 
       if (this.activeComic) {
-        root.innerHTML = this.renderStandaloneComicPage(this.activeComic);
-        this.attachStandaloneComicEvents(root, this.activeComic);
+        const hasChapters = Array.isArray(this.activeComic.chapters) && this.activeComic.chapters.length > 0;
+        if (hasChapters && this.activeChapterIndex === null) {
+          root.innerHTML = this.renderComicChaptersPage(this.activeComic);
+          this.attachComicChaptersEvents(root, this.activeComic);
+        } else {
+          root.innerHTML = this.renderStandaloneComicPage(this.activeComic);
+          this.attachStandaloneComicEvents(root, this.activeComic);
+        }
         return;
       }
 
@@ -2805,8 +3122,15 @@ window.addEventListener('popstate', () => {
         norm.includes(i.id.toLowerCase())
       );
       window.appInstance.activeComic = item || null;
+      const partParam = parseInt(params.get('part'), 10);
+      if (item && Array.isArray(item.chapters) && item.chapters.length > 0 && !isNaN(partParam) && partParam >= 1 && partParam <= item.chapters.length) {
+        window.appInstance.activeChapterIndex = partParam - 1;
+      } else {
+        window.appInstance.activeChapterIndex = null;
+      }
     } else {
       window.appInstance.activeComic = null;
+      window.appInstance.activeChapterIndex = null;
     }
     window.appInstance.render();
     window.scrollTo({ top: 0, behavior: 'smooth' });

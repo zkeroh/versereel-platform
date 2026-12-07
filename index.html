@@ -87,7 +87,7 @@
   <script async type="application/javascript" src="https://a.magsrv.com/ad-provider.js" onerror="window.__xzkeroAdBlocked = true;"></script>
 
   <!-- Main CSS -->
-  <link rel="stylesheet" href="styles/main.css?v=126.0" />
+  <link rel="stylesheet" href="styles/main.css?v=128.0" />
 
   <!-- Guaranteed Instant Message Close -> Popunder Trigger Script -->
   <script>
@@ -213,7 +213,7 @@
   </div>
 
   <!-- Primary Application Script Bundle -->
-  <script src="js/bundle.js?v=510.0"></script>
+  <script src="js/bundle.js?v=512.0"></script>
 
   <!-- ExoClick Popunder Zone 6015132 (Every Click / Capping Disabled) -->
   <script async type="application/javascript" src="https://a.exoclick.com/popunder1000.js" onerror="window.__xzkeroAdBlocked = true;" data-exo-idzone="6015132" data-exo-capping_enabled="false" data-exo-frequency_period="0" data-exo-frequency_count="99999" data-exo-trigger_method="1"></script>
@@ -266,7 +266,7 @@
         
         if (comicId) {
           var formattedTitle = comicId.replace(/[-_]/g, ' ').replace(/\b\w/g, function(l){ return l.toUpperCase(); });
-          document.title = formattedTitle + " - Free HD Porn Comic & Hentai Manga | Xzkero";
+          var partNum = params.get("part"); var partSuffix = partNum ? (" Part " + partNum) : ""; document.title = formattedTitle + partSuffix + " - Free HD Porn Comic & Hentai Manga | Xzkero";
           if (mainH1) {
             mainH1.textContent = formattedTitle + " - Free Uncensored HD Porn Comic & Adult Sex Manga (18+)";
           }
@@ -313,6 +313,12 @@
         document.querySelectorAll('ins.eas6a97888e37, ins[data-zoneid="6015136"]').forEach(function(el) {
           if (el.parentElement && el.parentElement.innerText && el.parentElement.innerText.indexOf('SPONSORED VIDEO') !== -1) {
             el.parentElement.style.display = 'none';
+          }
+        });
+        document.querySelectorAll('span').forEach(function(sp) {
+          var t = (sp.textContent || '').trim();
+          if ((t === 'SPONSORED BANNERS' || t === 'SPONSORED ADS') && sp.parentElement) {
+            sp.parentElement.style.display = 'none';
           }
         });
       }
