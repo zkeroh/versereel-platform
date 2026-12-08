@@ -77,7 +77,9 @@
             'assets/SM205.jpg',
             'assets/SM206.jpg',
             'assets/SM207.jpg',
-            'assets/SM208.jpg'
+            'assets/SM208.jpg',
+            'assets/SM209.jpg',
+            'assets/SM210.jpg'
           ]
         }
       ],
