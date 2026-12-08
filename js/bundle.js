@@ -71,6 +71,7 @@
           views: 1240,
           isNew: true,
           pages: [
+            'assets/SM201.jpg',
             'assets/SM202.jpg',
             'assets/SM203.jpg',
             'assets/SM204.jpg',
