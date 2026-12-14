@@ -80,7 +80,10 @@
             'assets/SM207.jpg',
             'assets/SM208.jpg',
             'assets/SM209.jpg',
-            'assets/SM210.jpg'
+            'assets/SM210.jpg',
+            'assets/SM211.jpg',
+            'assets/SM212.jpg',
+            'assets/SM213.jpg'
           ]
         }
       ],
