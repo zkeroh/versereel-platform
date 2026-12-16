@@ -2647,10 +2647,10 @@ function openFullpageComicReader(item, chapterIndex = null) {
                         </div>
                       </div>
                     ` : ''}
-                    <div style="width:100%; position:relative;" id="page-elem-${idx}">
+                    <div style="width:100%; position:relative; display:flex; flex-direction:column; align-items:flex-end;" id="page-elem-${idx}">
                       <img src="${pageUrl}" class="webtoon-page-img" alt="${txtPageWord} ${idx + 1}" loading="lazy" />
-                      <div style="position:absolute; bottom:8px; right:12px; background:rgba(0,0,0,0.6); color:rgba(255,255,255,0.7); font-size:0.7rem; padding:2px 6px; border-radius:4px;">
-                        ${isEn ? 'Page' : 'Pág'} ${idx + 1}
+                      <div style="margin-top:6px; margin-right:4px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.65); font-size:0.72rem; font-weight:600; padding:2px 8px; border-radius:4px;">
+                        ${isEn ? 'Page' : 'Pág'} ${idx + 1} / ${pages.length}
                       </div>
                     </div>
                     ${(showAds && idx === pages.length - 1) ? `
