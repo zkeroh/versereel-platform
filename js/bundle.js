@@ -1939,7 +1939,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                 <i class="ph-sparkle"></i> Uncensored Adult Graphic Novels & Webtoons (+18)
               </div>
               <div style="margin-bottom: 0.85rem;">
-                <img src="assets/logo.png" alt="Xzkero" style="max-width: 250px; width: 100%; height: auto; display: block; filter: drop-shadow(0 0 20px rgba(163, 230, 53, 0.8));" />
+                <img src="assets/logo.png" alt="Xzkero" style="max-width: 250px; width: 100%; height: auto; display: block; filter: drop-shadow(0 0 20px rgba(163, 230, 53, 0.8));" /><h1 style="font-size: 1.25rem; font-weight: 800; color: #f8fafc; margin: 0.65rem 0 0 0; line-height: 1.3;">Free Uncensored Adult Comics &amp; Webtoons (18+)</h1>
               </div>
               <p class="hero-subtitle" style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.5; margin-bottom: 1.5rem;">
                 Read the best uncensored adult comics and exclusive graphic novels. Enjoy free preview pages in Webtoon continuous scroll mode.
