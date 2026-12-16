@@ -2075,7 +2075,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                   ${(Array.isArray(item.chapters) && item.chapters.length > 0) ? `
                     <div class="card-chapters-list">
                       ${item.chapters.slice().reverse().map(ch => `
-                        <a href="comics/${item.id}.html#part-${ch.part}" class="card-chapter-row" data-id="${item.id}" data-part="${ch.part}">
+                        <a href="comics/${ch.part === 1 ? item.id : `${item.id}-part-${ch.part}`}.html" class="card-chapter-row" data-id="${item.id}" data-part="${ch.part}">
                           <span class="card-chapter-name">${ch.title}</span>
                           ${ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : ''}
                         </a>
