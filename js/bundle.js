@@ -2053,7 +2053,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                 </div>
               ` : filtered.map(item => `
                 <div class="media-card" data-id="${item.id}">
-                  <a href="?comic=${item.id}" class="card-main-link" data-id="${item.id}" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1;">
+                  <a href="comics/${item.id}.html" class="card-main-link" data-id="${item.id}" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1;">
                     <div class="card-thumb-wrapper">
                       <img src="${item.thumbnail}" class="card-thumb" alt="${item.title}" />
                       <div class="card-badge-top">
@@ -2075,7 +2075,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                   ${(Array.isArray(item.chapters) && item.chapters.length > 0) ? `
                     <div class="card-chapters-list">
                       ${item.chapters.slice().reverse().map(ch => `
-                        <a href="?comic=${item.id}&part=${ch.part}" class="card-chapter-row" data-id="${item.id}" data-part="${ch.part}">
+                        <a href="comics/${item.id}.html#part-${ch.part}" class="card-chapter-row" data-id="${item.id}" data-part="${ch.part}">
                           <span class="card-chapter-name">${ch.title}</span>
                           ${ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : ''}
                         </a>
@@ -2202,11 +2202,16 @@ function openFullpageComicReader(item, chapterIndex = null) {
         }
       };
 
+      const staticIds = new Set(COMICS_CATALOG.map(c => c.id));
+
       root.querySelectorAll('.card-main-link').forEach(link => {
         link.onclick = (e) => {
           const id = link.dataset.id;
           const item = store.getItems().find(i => i.id === id);
           fireCardPopunder(e, item);
+          if (staticIds.has(id)) {
+            return; // Navigate directly to comics/<id>.html
+          }
           e.preventDefault();
           if (item) {
             openFullpageComicReader(item, null);
@@ -2217,11 +2222,14 @@ function openFullpageComicReader(item, chapterIndex = null) {
       root.querySelectorAll('.card-chapter-row').forEach(row => {
         row.onclick = (e) => {
           e.stopPropagation();
-          e.preventDefault();
           const id = row.dataset.id;
           const partNum = parseInt(row.dataset.part, 10) || 1;
           const item = store.getItems().find(i => i.id === id);
           fireCardPopunder(e, item);
+          if (staticIds.has(id)) {
+            return; // Navigate directly to comics/<id>.html#part-<N>
+          }
+          e.preventDefault();
           if (item) {
             openFullpageComicReader(item, partNum - 1);
           }
