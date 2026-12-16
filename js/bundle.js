@@ -89,7 +89,11 @@
             'assets/SM216.jpg',
             'assets/SM217.jpg',
             'assets/SM218.jpg',
-            'assets/SM219.jpg'
+            'assets/SM219.jpg',
+            'assets/SM220.jpg',
+            'assets/SM221.jpg',
+            'assets/SM222.jpg',
+            'assets/SM223.jpg'
           ]
         }
       ],
