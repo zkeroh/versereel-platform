@@ -44,6 +44,7 @@
           title: "1 . Part 1",
           shortTitle: "Part 1",
           thumbnail: "assets/SM01.jpg",
+          pageCount: 28,
           date: "Nov 2026",
           views: 2110,
           isNew: false,
@@ -82,7 +83,7 @@
           part: 2,
           title: "2 . Part 2",
           shortTitle: "Part 2",
-          thumbnail: "assets/SM202.jpg",
+          thumbnail: "assets/SM201.jpg",
           date: "New",
           views: 1240,
           isNew: true,
@@ -2085,7 +2086,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                 </div>
               ` : filtered.map(item => `
                 <div class="media-card" data-id="${item.id}">
-                  <a href="comics/${item.id}.html" class="card-main-link" data-id="${item.id}" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1;">
+                  <a href="${(Array.isArray(item.chapters) && item.chapters.length > 0) ? `?comic=${item.id}` : `comics/${item.id}.html`}" class="card-main-link" data-id="${item.id}" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1;">
                     <div class="card-thumb-wrapper">
                       <img src="${item.thumbnail}" class="card-thumb" alt="${item.title}" />
                       <div class="card-badge-top">
@@ -2240,8 +2241,9 @@ function openFullpageComicReader(item, chapterIndex = null) {
         link.onclick = (e) => {
           const id = link.dataset.id;
           const item = store.getItems().find(i => i.id === id);
+          const hasChapters = item && Array.isArray(item.chapters) && item.chapters.length > 0;
           fireCardPopunder(e, item);
-          if (staticIds.has(id)) {
+          if (staticIds.has(id) && !hasChapters) {
             return; // Navigate directly to comics/<id>.html
           }
           e.preventDefault();
@@ -2329,7 +2331,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                 ${latestChapter ? `
                   <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
                     <button type="button" class="btn-primary hub-open-part-btn" data-part="${latestChapter.part}" style="padding: 0.65rem 1.2rem; font-size: 0.92rem; font-weight: 800; cursor: pointer;">
-                      <i class="ph-book-open-bold"></i> ${txtReadLatest} ${latestChapter.part} (${latestChapter.pages.length} ${txtPagesWord})
+                      <i class="ph-book-open-bold"></i> ${txtReadLatest} ${latestChapter.part} (${latestChapter.pageCount || latestChapter.pages.length} ${txtPagesWord})
                     </button>
                     <button type="button" class="btn-secondary hub-open-part-btn" data-part="1" style="padding: 0.65rem 1.1rem; font-size: 0.9rem; font-weight: 700; cursor: pointer;">
                       ${txtReadLatest} 1
@@ -2367,7 +2369,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                 <a href="?comic=${item.id}&part=${ch.part}" class="chapter-hub-card" data-part="${ch.part}">
                   <div class="chapter-hub-thumb-wrap">
                     <img src="${ch.thumbnail}" alt="${item.title} ${ch.title}" class="chapter-hub-thumb" />
-                    <span class="chapter-pages-badge">${ch.pages.length} ${txtPagesWord}</span>
+                    <span class="chapter-pages-badge">${ch.pageCount || ch.pages.length} ${txtPagesWord}</span>
                     <div class="chapter-hub-overlay">
                       <span class="chapter-hub-title">${ch.title}</span>
                       ${ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : ''}
@@ -2603,7 +2605,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
               ${hasChapters ? `
                 <select id="reader-chapter-select" class="reader-chapter-select" aria-label="Select Part">
                   ${item.chapters.map((ch, cIdx) => `
-                    <option value="${cIdx}" ${cIdx === activeChapterIdx ? 'selected' : ''}>${ch.shortTitle || ch.title} (${ch.pages.length} ${isEn ? 'pgs' : 'pág'})</option>
+                    <option value="${cIdx}" ${cIdx === activeChapterIdx ? 'selected' : ''}>${ch.shortTitle || ch.title} (${ch.pageCount || ch.pages.length} ${isEn ? 'pgs' : 'pág'})</option>
                   `).join('')}
                 </select>
               ` : ''}
