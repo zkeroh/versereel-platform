@@ -66,7 +66,16 @@
             'assets/SM16.jpg',
             'assets/SM17.jpg',
             'assets/SM18.jpg',
-            'assets/SM19.jpg'
+            'assets/SM19.jpg',
+            'assets/SM20.jpg',
+            'assets/SM21.jpg',
+            'assets/SM22.jpg',
+            'assets/SM23.jpg',
+            'assets/SM24.jpg',
+            'assets/SM25.jpg',
+            'assets/SM26.jpg',
+            'assets/SM27.jpg',
+            'assets/SM28.jpg'
           ]
         },
         {
@@ -123,7 +132,16 @@
         'assets/SM16.jpg',
         'assets/SM17.jpg',
         'assets/SM18.jpg',
-        'assets/SM19.jpg'
+        'assets/SM19.jpg',
+        'assets/SM20.jpg',
+        'assets/SM21.jpg',
+        'assets/SM22.jpg',
+        'assets/SM23.jpg',
+        'assets/SM24.jpg',
+        'assets/SM25.jpg',
+        'assets/SM26.jpg',
+        'assets/SM27.jpg',
+        'assets/SM28.jpg'
       ],
       views: 2110,
       tags: ["super moms help porn comic", "superhero milf comic", "milftoon", "milf sex comic", "adult webtoon 18+", "uncensored porn comic", "free sex comic english", "xzkero", "patreon zkero"],
