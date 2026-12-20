@@ -86,7 +86,7 @@
           thumbnail: "assets/SM201.jpg",
           date: "New",
           views: 1240,
-          isNew: true,
+          isNew: false,
           pages: [
             'assets/SM201.jpg',
             'assets/SM202.jpg',
@@ -2212,10 +2212,10 @@ function openFullpageComicReader(item, chapterIndex = null) {
                   </a>
                   ${(Array.isArray(item.chapters) && item.chapters.length > 0) ? `
                     <div class="card-chapters-list">
-                      ${item.chapters.slice().reverse().map(ch => `
-                        <a href="${ch.isExclusive ? `?comic=${item.id}&part=${ch.part}` : `comics/${ch.part === 1 ? item.id : `${item.id}-part-${ch.part}`}.html`}" class="card-chapter-row" data-id="${item.id}" data-part="${ch.part}">
+                      ${item.chapters.filter(ch => !ch.isExclusive).slice().reverse().map(ch => `
+                        <a href="comics/${ch.part === 1 ? item.id : `${item.id}-part-${ch.part}`}.html" class="card-chapter-row" data-id="${item.id}" data-part="${ch.part}">
                           <span class="card-chapter-name">${ch.title}</span>
-                          ${ch.isExclusive ? '<span class="chapter-new-pill" style="background: rgba(251,191,36,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.5);">VIP</span>' : (ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : '')}
+                          ${ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : ''}
                         </a>
                       `).join('')}
                     </div>
