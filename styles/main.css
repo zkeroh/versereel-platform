@@ -157,10 +157,10 @@ body {
   border: 1px solid rgba(255, 66, 77, 0.45);
 }
 
-.social-nav-link.twitter {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.18);
-  border: 1px solid rgba(56, 189, 248, 0.45);
+.social-nav-link.subscribestar {
+  color: #fdba74;
+  background: rgba(249, 115, 22, 0.18);
+  border: 1px solid rgba(249, 115, 22, 0.45);
 }
 
 .social-nav-link.facebook {
@@ -1654,6 +1654,51 @@ body {
   object-fit: cover;
   object-position: center top;
   transition: transform 0.35s ease;
+}
+
+.chapter-hub-thumb.is-blurred {
+  filter: blur(6px) scale(1.08);
+}
+
+.chapter-lock-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: rgba(6, 9, 18, 0.42);
+  color: #ffffff;
+  text-align: center;
+  padding: 0.75rem;
+  pointer-events: none;
+}
+
+.chapter-lock-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(15, 20, 35, 0.85);
+  border: 2px solid rgba(251, 191, 36, 0.75);
+  color: #fbbf24;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+.chapter-lock-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  background: rgba(15, 20, 35, 0.86);
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  color: #fde68a;
+  padding: 0.25rem 0.65rem;
+  border-radius: 9999px;
 }
 
 .chapter-hub-card:hover .chapter-hub-thumb {

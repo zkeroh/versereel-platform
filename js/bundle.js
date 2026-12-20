@@ -112,6 +112,18 @@
             'assets/SM222.jpg',
             'assets/SM223.jpg'
           ]
+        },
+        {
+          part: 3,
+          title: "3 . Part 3",
+          shortTitle: "Part 3",
+          thumbnail: "assets/SM300.jpg",
+          isExclusive: true,
+          isBlurred: true,
+          date: "Exclusive",
+          views: 0,
+          isNew: true,
+          pages: []
         }
       ],
       pages: [
@@ -949,19 +961,106 @@
 
   // 3. Dedicated Mobile-Optimized Full-Page Comic Reader Component
   // 3. Full-Screen Mobile-Optimized Comic Reader Overlay Component
+  function openExclusivePartModal(item, chapter) {
+    const existing = document.getElementById('xzkero-exclusive-part-modal');
+    if (existing) existing.remove();
+
+    const partNum = chapter && chapter.part ? chapter.part : 3;
+    const isPt = item && (item.language === 'pt' || (Array.isArray(item.language) && item.language.includes('pt')));
+    const isEs = item && (item.language === 'es' || (Array.isArray(item.language) && item.language.includes('es')));
+
+    const titleText = isPt
+      ? `Desbloqueie a Parte ${partNum} — Acesso Privado`
+      : (isEs
+        ? `Desbloquea la Parte ${partNum} — Acceso Privado`
+        : `Unlock Part ${partNum} — Exclusive Private Access`);
+
+    const descText = isPt
+      ? `Quer saber o que acontece a seguir? Apoie meu trabalho nas minhas páginas privadas para desbloquear a Parte ${partNum} completa sem censura, acesso antecipado e extras exclusivos em HD.`
+      : (isEs
+        ? `¿Quieres ver cómo continúa esta historia? Apoya mi trabajo en mis páginas privadas para desbloquear la Parte ${partNum} sin censura, acceso anticipado y contenido extra en HD.`
+        : `Want to see what happens next? Support my work on my private pages to unlock Part ${partNum} uncensored, early access releases, and exclusive HD bonus content.`);
+
+    const thumbUrl = (chapter && chapter.thumbnail) ? chapter.thumbnail : (item && item.thumbnail ? item.thumbnail : 'assets/SM300.jpg');
+
+    const backdrop = document.createElement('div');
+    backdrop.id = 'xzkero-exclusive-part-modal';
+    backdrop.className = 'modal-backdrop';
+    backdrop.style.zIndex = '999995';
+
+    const content = document.createElement('div');
+    content.className = 'modal-content';
+    content.style.maxWidth = '440px';
+    content.style.overflow = 'hidden';
+
+    content.innerHTML = `
+      <div class="modal-header">
+        <div class="modal-title" style="color: #fde68a;">
+          <i class="ph-lock-key-bold" style="color: #fbbf24;"></i>
+          <span>${item ? item.title : 'Exclusive'} — Part ${partNum}</span>
+        </div>
+        <button class="close-btn" id="exclusive-part-close-btn" type="button">&times;</button>
+      </div>
+      <div class="modal-body" style="text-align: center; padding: 1.5rem 1.35rem 1.65rem;">
+        <div style="position: relative; width: 150px; height: 210px; margin: 0 auto 1.15rem; border-radius: 12px; overflow: hidden; border: 2px solid rgba(251, 191, 36, 0.55); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);">
+          <img src="${thumbUrl}" alt="Part ${partNum} Preview" style="width: 100%; height: 100%; object-fit: cover; filter: blur(6px) scale(1.08);" />
+          <div style="position: absolute; inset: 0; background: rgba(6, 9, 18, 0.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem;">
+            <span style="width: 44px; height: 44px; border-radius: 50%; background: rgba(15, 20, 35, 0.88); border: 2px solid #fbbf24; color: #fbbf24; display: flex; align-items: center; justify-content: center; font-size: 1.25rem;">
+              <i class="ph-lock-key-bold"></i>
+            </span>
+            <span style="font-size: 0.72rem; font-weight: 800; color: #fde68a; text-transform: uppercase; letter-spacing: 0.5px;">VIP Exclusive</span>
+          </div>
+        </div>
+        <h3 style="color: #ffffff; font-size: 1.25rem; font-weight: 900; margin: 0 0 0.55rem 0;">${titleText}</h3>
+        <p style="color: #cbd5e1; font-size: 0.92rem; line-height: 1.55; margin: 0 0 1.25rem 0;">${descText}</p>
+        <div style="display: flex; flex-direction: column; gap: 0.7rem; width: 100%;">
+          <a href="https://patreon.com/zkero" target="_blank" rel="noopener noreferrer" style="width: 100%; justify-content: center; font-size: 0.98rem; padding: 0.88rem 1rem; background: linear-gradient(135deg, #ff424d, #e01b24); color: #ffffff; border: none; font-weight: 800; border-radius: 12px; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 6px 20px rgba(255, 66, 77, 0.38); box-sizing: border-box;">
+            <i class="ph-patreon-logo-bold" style="font-size: 1.15rem;"></i> Support on Patreon (Unlock Part ${partNum})
+          </a>
+          <a href="https://subscribestar.adult/zkero" target="_blank" rel="noopener noreferrer" style="width: 100%; justify-content: center; font-size: 0.98rem; padding: 0.88rem 1rem; background: linear-gradient(135deg, #f97316, #ea580c); color: #ffffff; border: none; font-weight: 800; border-radius: 12px; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; box-shadow: 0 6px 20px rgba(249, 115, 22, 0.35); box-sizing: border-box;">
+            <i class="ph-star-bold" style="font-size: 1.15rem;"></i> Support on SubscribeStar (Unlock Part ${partNum})
+          </a>
+        </div>
+      </div>
+    `;
+
+    backdrop.appendChild(content);
+    document.body.appendChild(backdrop);
+
+    const closeModal = () => {
+      backdrop.remove();
+      document.removeEventListener('keydown', onEsc);
+    };
+    const onEsc = (ev) => {
+      if (ev.key === 'Escape') closeModal();
+    };
+    document.addEventListener('keydown', onEsc);
+    backdrop.onclick = (ev) => {
+      if (ev.target === backdrop) closeModal();
+    };
+    const closeBtn = content.querySelector('#exclusive-part-close-btn');
+    if (closeBtn) closeBtn.onclick = closeModal;
+  }
+  window.openExclusivePartModal = openExclusivePartModal;
+
 function openFullpageComicReader(item, chapterIndex = null) {
     try {
       localStorage.setItem('pending_unlock_comic', item.id);
     } catch (e) {}
 
     if (window.appInstance) {
-      window.appInstance.activeComic = item;
       const hasChapters = Array.isArray(item.chapters) && item.chapters.length > 0;
       if (hasChapters && chapterIndex !== null && chapterIndex >= 0 && chapterIndex < item.chapters.length) {
+        const chosenChapter = item.chapters[chapterIndex];
+        if (chosenChapter && chosenChapter.isExclusive) {
+          openExclusivePartModal(item, chosenChapter);
+          return;
+        }
         window.appInstance.activeChapterIndex = chapterIndex;
       } else {
         window.appInstance.activeChapterIndex = null;
       }
+      window.appInstance.activeComic = item;
       window.appInstance.currentPageIndex = 0;
 
       const targetSearch = (hasChapters && window.appInstance.activeChapterIndex !== null)
@@ -1893,13 +1992,19 @@ function openFullpageComicReader(item, chapterIndex = null) {
           if (item.type === 'comic') {
             this.activeComic = item;
             const partParam = parseInt(params.get('part'), 10);
-            if (Array.isArray(item.chapters) && item.chapters.length > 0 && !isNaN(partParam) && partParam >= 1 && partParam <= item.chapters.length) {
+            const targetChapter = (Array.isArray(item.chapters) && !isNaN(partParam) && partParam >= 1 && partParam <= item.chapters.length)
+              ? item.chapters[partParam - 1]
+              : null;
+            if (targetChapter && !targetChapter.isExclusive) {
               this.activeChapterIndex = partParam - 1;
             } else {
               this.activeChapterIndex = null;
             }
             this.currentPageIndex = 0;
             this.render();
+            if (targetChapter && targetChapter.isExclusive) {
+              setTimeout(() => openExclusivePartModal(item, targetChapter), 60);
+            }
           } else {
             createVideoPlayerModal(item, () => this.render());
           }
@@ -1944,8 +2049,8 @@ function openFullpageComicReader(item, chapterIndex = null) {
                 <a href="https://patreon.com/zkero" target="_blank" rel="noopener noreferrer" class="social-nav-link patreon" title="Patreon">
                   <i class="ph-patreon-logo-bold"></i> <span>Patreon</span>
                 </a>
-                <a href="https://x.com/hZkeroh" target="_blank" rel="noopener noreferrer" class="social-nav-link twitter" title="X (Twitter)">
-                  <i class="ph-twitter-logo-bold"></i> <span>X</span>
+                <a href="https://subscribestar.adult/zkero" target="_blank" rel="noopener noreferrer" class="social-nav-link subscribestar" title="SubscribeStar">
+                  <i class="ph-star-bold"></i> <span>SubscribeStar</span>
                 </a>
                 <a href="https://www.facebook.com/xzkero/" target="_blank" rel="noopener noreferrer" class="social-nav-link facebook" title="Facebook">
                   <i class="ph-facebook-logo-bold"></i> <span>FB</span>
@@ -2108,9 +2213,9 @@ function openFullpageComicReader(item, chapterIndex = null) {
                   ${(Array.isArray(item.chapters) && item.chapters.length > 0) ? `
                     <div class="card-chapters-list">
                       ${item.chapters.slice().reverse().map(ch => `
-                        <a href="comics/${ch.part === 1 ? item.id : `${item.id}-part-${ch.part}`}.html" class="card-chapter-row" data-id="${item.id}" data-part="${ch.part}">
+                        <a href="${ch.isExclusive ? `?comic=${item.id}&part=${ch.part}` : `comics/${ch.part === 1 ? item.id : `${item.id}-part-${ch.part}`}.html`}" class="card-chapter-row" data-id="${item.id}" data-part="${ch.part}">
                           <span class="card-chapter-name">${ch.title}</span>
-                          ${ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : ''}
+                          ${ch.isExclusive ? '<span class="chapter-new-pill" style="background: rgba(251,191,36,0.2); color: #fde68a; border: 1px solid rgba(251,191,36,0.5);">VIP</span>' : (ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : '')}
                         </a>
                       `).join('')}
                     </div>
@@ -2259,7 +2364,13 @@ function openFullpageComicReader(item, chapterIndex = null) {
           const id = row.dataset.id;
           const partNum = parseInt(row.dataset.part, 10) || 1;
           const item = store.getItems().find(i => i.id === id);
+          const ch = item && Array.isArray(item.chapters) ? item.chapters[partNum - 1] : null;
           fireCardPopunder(e, item);
+          if (ch && ch.isExclusive) {
+            e.preventDefault();
+            openExclusivePartModal(item, ch);
+            return;
+          }
           if (staticIds.has(id)) {
             return; // Navigate directly to comics/<id>.html#part-<N>
           }
@@ -2294,7 +2405,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
       const txtPagesWord = isPt ? 'páginas' : (isEn ? 'pages' : 'páginas');
       const txtReadLatest = isPt ? 'Ler Parte' : (isEn ? 'Read Part' : 'Leer Parte');
 
-      const latestChapter = chapters[chapters.length - 1];
+      const latestChapter = [...chapters].reverse().find(ch => !ch.isExclusive) || chapters[0];
 
       return `
         <div class="chapters-hub-page" style="min-height: 100vh; background: var(--bg-dark); color: var(--text-main); position: relative; padding-bottom: 60px;">
@@ -2363,21 +2474,29 @@ function openFullpageComicReader(item, chapterIndex = null) {
               <div class="chapters-section-line"></div>
             </div>
 
-            <!-- Chapters Cards Grid (Newest First) -->
+            <!-- Chapters Cards Grid (Part 1, Part 2, Part 3 Left-to-Right) -->
             <div class="chapters-grid">
-              ${chapters.slice().reverse().map(ch => `
+              ${chapters.map(ch => `
                 <a href="?comic=${item.id}&part=${ch.part}" class="chapter-hub-card" data-part="${ch.part}">
                   <div class="chapter-hub-thumb-wrap">
-                    <img src="${ch.thumbnail}" alt="${item.title} ${ch.title}" class="chapter-hub-thumb" />
-                    <span class="chapter-pages-badge">${ch.pageCount || ch.pages.length} ${txtPagesWord}</span>
+                    <img src="${ch.thumbnail}" alt="${item.title} ${ch.title}" class="chapter-hub-thumb ${ch.isBlurred || ch.isExclusive ? 'is-blurred' : ''}" />
+                    ${ch.isExclusive ? `
+                      <div class="chapter-lock-center">
+                        <span class="chapter-lock-icon"><i class="ph-lock-key-bold"></i></span>
+                        <span class="chapter-lock-label">Patreon / SubscribeStar</span>
+                      </div>
+                      <span class="chapter-pages-badge" style="border-color: rgba(251, 191, 36, 0.55); color: #fde68a;"><i class="ph-lock-key-bold"></i> VIP Exclusive</span>
+                    ` : `
+                      <span class="chapter-pages-badge">${ch.pageCount || ch.pages.length} ${txtPagesWord}</span>
+                    `}
                     <div class="chapter-hub-overlay">
                       <span class="chapter-hub-title">${ch.title}</span>
-                      ${ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : ''}
+                      ${ch.isExclusive ? '<span class="chapter-new-pill" style="background: rgba(251,191,36,0.22); color: #fde68a; border: 1px solid rgba(251,191,36,0.55);">VIP</span>' : (ch.isNew ? '<span class="chapter-new-pill">NEW</span>' : '')}
                     </div>
                   </div>
                   <div class="chapter-hub-meta">
                     <span>${ch.date || ''}</span>
-                    <span><i class="ph-eye"></i> ${(ch.views || 0).toLocaleString()}</span>
+                    ${ch.isExclusive ? '<span><i class="ph-lock-key"></i> Private</span>' : `<span><i class="ph-eye"></i> ${(ch.views || 0).toLocaleString()}</span>`}
                   </div>
                 </a>
               `).join('')}
@@ -2392,8 +2511,8 @@ function openFullpageComicReader(item, chapterIndex = null) {
                 <a href="https://patreon.com/zkero" target="_blank" rel="noopener noreferrer" style="color: #ff424d; background: rgba(255,66,77,0.18); border: 1px solid rgba(255,66,77,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
                   <i class="ph-patreon-logo-bold" style="font-size: 1.1rem;"></i> Patreon
                 </a>
-                <a href="https://x.com/hZkeroh" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
-                  <i class="ph-twitter-logo-bold" style="font-size: 1.1rem;"></i> X (Twitter)
+                <a href="https://subscribestar.adult/zkero" target="_blank" rel="noopener noreferrer" style="color: #fdba74; background: rgba(249,115,22,0.18); border: 1px solid rgba(249,115,22,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+                  <i class="ph-star-bold" style="font-size: 1.1rem;"></i> SubscribeStar
                 </a>
                 <a href="https://www.facebook.com/xzkero/" target="_blank" rel="noopener noreferrer" style="color: #1877f2; background: rgba(24,119,242,0.18); border: 1px solid rgba(24,119,242,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
                   <i class="ph-facebook-logo-bold" style="font-size: 1.1rem;"></i> Facebook
@@ -2574,8 +2693,8 @@ function openFullpageComicReader(item, chapterIndex = null) {
                   <a href="https://patreon.com/zkero" target="_blank" rel="noopener noreferrer" style="color: #ff424d; background: rgba(255,66,77,0.18); border: 1px solid rgba(255,66,77,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
                     <i class="ph-patreon-logo-bold" style="font-size: 1.1rem;"></i> Patreon
                   </a>
-                  <a href="https://x.com/hZkeroh" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
-                    <i class="ph-twitter-logo-bold" style="font-size: 1.1rem;"></i> X (Twitter)
+                  <a href="https://subscribestar.adult/zkero" target="_blank" rel="noopener noreferrer" style="color: #fdba74; background: rgba(249,115,22,0.18); border: 1px solid rgba(249,115,22,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
+                    <i class="ph-star-bold" style="font-size: 1.1rem;"></i> SubscribeStar
                   </a>
                   <a href="https://www.facebook.com/xzkero/" target="_blank" rel="noopener noreferrer" style="color: #1877f2; background: rgba(24,119,242,0.18); border: 1px solid rgba(24,119,242,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
                     <i class="ph-facebook-logo-bold" style="font-size: 1.1rem;"></i> Facebook
@@ -2605,7 +2724,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
               ${hasChapters ? `
                 <select id="reader-chapter-select" class="reader-chapter-select" aria-label="Select Part">
                   ${item.chapters.map((ch, cIdx) => `
-                    <option value="${cIdx}" ${cIdx === activeChapterIdx ? 'selected' : ''}>${ch.shortTitle || ch.title} (${ch.pageCount || ch.pages.length} ${isEn ? 'pgs' : 'pág'})</option>
+                    <option value="${cIdx}" ${cIdx === activeChapterIdx ? 'selected' : ''}>${ch.shortTitle || ch.title} ${ch.isExclusive ? '(VIP 🔒)' : `(${ch.pageCount || ch.pages.length} ${isEn ? 'pgs' : 'pág'})`}</option>
                   `).join('')}
                 </select>
               ` : ''}
@@ -2738,7 +2857,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                     </button>
                     ${activeChapterIdx < item.chapters.length - 1 ? `
                       <button type="button" class="btn-primary reader-switch-chapter-btn" data-chapter-idx="${activeChapterIdx + 1}" style="padding: 0.75rem 1.35rem; font-weight: 800; cursor: pointer;">
-                        ${item.chapters[activeChapterIdx + 1].shortTitle || 'Part ' + (activeChapterIdx + 2)} <i class="ph-caret-right-bold"></i>
+                        ${item.chapters[activeChapterIdx + 1].isExclusive ? `<i class="ph-lock-key-bold"></i> ${item.chapters[activeChapterIdx + 1].shortTitle || 'Part ' + (activeChapterIdx + 2)} (VIP)` : `${item.chapters[activeChapterIdx + 1].shortTitle || 'Part ' + (activeChapterIdx + 2)}`} <i class="ph-caret-right-bold"></i>
                       </button>
                     ` : ''}
                   </div>
@@ -2753,8 +2872,8 @@ function openFullpageComicReader(item, chapterIndex = null) {
                     <a href="https://patreon.com/zkero" target="_blank" rel="noopener noreferrer" style="color: #ff424d; background: rgba(255,66,77,0.18); border: 1px solid rgba(255,66,77,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
                       <i class="ph-patreon-logo-bold" style="font-size: 1.1rem;"></i> Patreon
                     </a>
-                    <a href="https://x.com/hZkeroh" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; background: rgba(56,189,248,0.18); border: 1px solid rgba(56,189,248,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
-                      <i class="ph-twitter-logo-bold" style="font-size: 1.1rem;"></i> X (Twitter)
+                    <a href="https://subscribestar.adult/zkero" target="_blank" rel="noopener noreferrer" style="color: #fdba74; background: rgba(249,115,22,0.18); border: 1px solid rgba(249,115,22,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
+                      <i class="ph-star-bold" style="font-size: 1.1rem;"></i> SubscribeStar
                     </a>
                     <a href="https://www.facebook.com/xzkero/" target="_blank" rel="noopener noreferrer" style="color: #1877f2; background: rgba(24,119,242,0.18); border: 1px solid rgba(24,119,242,0.45); padding: 0.55rem 1.1rem; border-radius: 8px; font-weight: 800; font-size: 0.88rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem; transition: all 0.2s;">
                     <i class="ph-facebook-logo-bold" style="font-size: 1.1rem;"></i> Facebook
@@ -2877,6 +2996,10 @@ function openFullpageComicReader(item, chapterIndex = null) {
         chapterSelect.onchange = (e) => {
           const idx = parseInt(e.target.value, 10);
           if (!isNaN(idx)) {
+            const targetCh = item.chapters && item.chapters[idx];
+            if (targetCh && targetCh.isExclusive) {
+              e.target.value = String(this.activeChapterIndex || 0);
+            }
             openFullpageComicReader(item, idx);
           }
         };
@@ -3181,7 +3304,10 @@ window.addEventListener('popstate', () => {
       );
       window.appInstance.activeComic = item || null;
       const partParam = parseInt(params.get('part'), 10);
-      if (item && Array.isArray(item.chapters) && item.chapters.length > 0 && !isNaN(partParam) && partParam >= 1 && partParam <= item.chapters.length) {
+      const targetChapter = (item && Array.isArray(item.chapters) && !isNaN(partParam) && partParam >= 1 && partParam <= item.chapters.length)
+        ? item.chapters[partParam - 1]
+        : null;
+      if (targetChapter && !targetChapter.isExclusive) {
         window.appInstance.activeChapterIndex = partParam - 1;
       } else {
         window.appInstance.activeChapterIndex = null;
@@ -3191,6 +3317,14 @@ window.addEventListener('popstate', () => {
       window.appInstance.activeChapterIndex = null;
     }
     window.appInstance.render();
+    if (window.appInstance.activeComic) {
+      const params2 = new URLSearchParams(window.location.search);
+      const p2 = parseInt(params2.get('part'), 10);
+      const ch2 = Array.isArray(window.appInstance.activeComic.chapters) && !isNaN(p2) ? window.appInstance.activeComic.chapters[p2 - 1] : null;
+      if (ch2 && ch2.isExclusive && typeof window.openExclusivePartModal === 'function') {
+        setTimeout(() => window.openExclusivePartModal(window.appInstance.activeComic, ch2), 60);
+      }
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 });
