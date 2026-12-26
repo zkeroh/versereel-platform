@@ -26,6 +26,22 @@
   // =========================================================================
   const COMICS_CATALOG = [
     {
+      id: "my-best-friends-mom",
+      title: "MY BEST FRIEND'S MOM — EP. 1",
+      language: "en",
+      type: "video",
+      genre: "Drama",
+      author: "Zkero",
+      description: "My Best Friend's Mom Episode 1 — original realistic AI short series by Zkero. Watch free in 1080p HD on XZKERO.",
+      isPaid: false,
+      price: 0,
+      thumbnail: "assets/my-best-friends-mom-cover.jpg",
+      videoUrl: "assets/my-best-friends-mom-ep1.mp4",
+      views: 1850,
+      tags: ["my best friends mom", "my best friend's mom episode 1", "ai short series", "adult video", "milf video", "xzkero", "patreon zkero"],
+      createdAt: new Date().toISOString()
+    },
+    {
       id: "super-moms-help",
       title: "SUPER MOM'S HELP",
       language: "en",
