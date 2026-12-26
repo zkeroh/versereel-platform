@@ -27,18 +27,42 @@
   const COMICS_CATALOG = [
     {
       id: "my-best-friends-mom",
-      title: "MY BEST FRIEND'S MOM — EP. 1",
+      title: "MY BEST FRIEND'S MOM",
       language: "en",
       type: "video",
       genre: "Drama",
       author: "Zkero",
-      description: "My Best Friend's Mom Episode 1 — original realistic AI short series by Zkero. Watch free in 1080p HD on XZKERO.",
+      description: "My Best Friend's Mom — original realistic AI short series by Zkero. Watch Part 1 & Part 2 free in 1080p HD on XZKERO.",
       isPaid: false,
       price: 0,
       thumbnail: "assets/my-best-friends-mom-cover.jpg",
       videoUrl: "assets/my-best-friends-mom-ep1.mp4",
+      chapters: [
+        {
+          part: 1,
+          title: "1 . Part 1",
+          shortTitle: "Part 1",
+          thumbnail: "assets/my-best-friends-mom-ep1-thumb.jpg",
+          videoUrl: "assets/my-best-friends-mom-ep1.mp4",
+          duration: "0:58",
+          date: "Dec 2026",
+          views: 1850,
+          isNew: false
+        },
+        {
+          part: 2,
+          title: "2 . Part 2",
+          shortTitle: "Part 2",
+          thumbnail: "assets/my-best-friends-mom-ep2-thumb.jpg",
+          videoUrl: "assets/my-best-friends-mom-ep2.mp4",
+          duration: "1:00",
+          date: "New",
+          views: 920,
+          isNew: true
+        }
+      ],
       views: 1850,
-      tags: ["my best friends mom", "my best friend's mom episode 1", "ai short series", "adult video", "milf video", "xzkero", "patreon zkero"],
+      tags: ["my best friends mom", "my best friend's mom part 1", "my best friend's mom part 2", "my best friend's mom episode 1", "my best friend's mom episode 2", "ai short series", "adult video", "milf video", "xzkero", "patreon zkero"],
       createdAt: new Date().toISOString()
     },
     {
@@ -2022,7 +2046,8 @@ function openFullpageComicReader(item, chapterIndex = null) {
             this.showToast(toastMsg);
           }
 
-          if (item.type === 'comic') {
+          const hasChapters = Array.isArray(item.chapters) && item.chapters.length > 0;
+          if (item.type === 'comic' || hasChapters) {
             this.activeComic = item;
             const partParam = parseInt(params.get('part'), 10);
             const targetChapter = (Array.isArray(item.chapters) && !isNaN(partParam) && partParam >= 1 && partParam <= item.chapters.length)
@@ -2433,10 +2458,11 @@ function openFullpageComicReader(item, chapterIndex = null) {
       const isPt = item.language === 'pt' || (Array.isArray(item.language) && item.language.includes('pt'));
       const isEn = item.language === 'en' || item.language === 'all' || (Array.isArray(item.language) && (item.language.includes('en') || item.language.includes('all')));
 
+      const isVideoSeries = item.type === 'video';
       const txtCatalog = isPt ? 'Catálogo' : (isEn ? 'Catalog' : 'Catálogo');
-      const txtChapters = isPt ? 'Capítulos' : (isEn ? 'Chapters' : 'Capítulos');
+      const txtChapters = isVideoSeries ? (isPt ? 'Partes' : (isEn ? 'Parts' : 'Partes')) : (isPt ? 'Capítulos' : (isEn ? 'Chapters' : 'Capítulos'));
       const txtPagesWord = isPt ? 'páginas' : (isEn ? 'pages' : 'páginas');
-      const txtReadLatest = isPt ? 'Ler Parte' : (isEn ? 'Read Part' : 'Leer Parte');
+      const txtReadLatest = isVideoSeries ? (isPt ? 'Assistir Parte' : (isEn ? 'Watch Part' : 'Ver Parte')) : (isPt ? 'Ler Parte' : (isEn ? 'Read Part' : 'Leer Parte'));
 
       const latestChapter = [...chapters].reverse().find(ch => !ch.isExclusive) || chapters[0];
 
@@ -2464,7 +2490,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
               <img src="${item.thumbnail}" alt="${item.title}" class="chapters-hero-cover" />
               <div style="flex: 1 1 260px;">
                 <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
-                  <span class="media-badge comic">${item.type.toUpperCase()}</span>
+                  <span class="media-badge ${item.type}">${item.type.toUpperCase()}</span>
                   <span class="price-tag" style="background: rgba(168,85,247,0.25); color: #c084fc; border: 1px solid rgba(168,85,247,0.4); font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; font-weight: 700;">
                     ${item.language === 'en' ? '🇺🇸 EN' : (item.language === 'pt' ? '🇧🇷 PT' : (item.language === 'es' ? '🇪🇸 ES' : '🌐 ALL'))}
                   </span>
@@ -2475,7 +2501,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                 ${latestChapter ? `
                   <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
                     <button type="button" class="btn-primary hub-open-part-btn" data-part="${latestChapter.part}" style="padding: 0.65rem 1.2rem; font-size: 0.92rem; font-weight: 800; cursor: pointer;">
-                      <i class="ph-book-open-bold"></i> ${txtReadLatest} ${latestChapter.part} (${latestChapter.pageCount || latestChapter.pages.length} ${txtPagesWord})
+                      <i class="${isVideoSeries ? 'ph-play-circle-bold' : 'ph-book-open-bold'}"></i> ${txtReadLatest} ${latestChapter.part} ${isVideoSeries ? (latestChapter.duration ? `(${latestChapter.duration} · HD)` : '(1080p HD)') : `(${latestChapter.pageCount || (latestChapter.pages ? latestChapter.pages.length : 0)} ${txtPagesWord})`}
                     </button>
                     <button type="button" class="btn-secondary hub-open-part-btn" data-part="1" style="padding: 0.65rem 1.1rem; font-size: 0.9rem; font-weight: 700; cursor: pointer;">
                       ${txtReadLatest} 1
@@ -2520,7 +2546,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                       </div>
                       <span class="chapter-pages-badge" style="border-color: rgba(251, 191, 36, 0.55); color: #fde68a;"><i class="ph-lock-key-bold"></i> VIP Exclusive</span>
                     ` : `
-                      <span class="chapter-pages-badge">${ch.pageCount || ch.pages.length} ${txtPagesWord}</span>
+                      <span class="chapter-pages-badge">${isVideoSeries ? `<i class="ph-play-fill"></i> ${ch.duration ? `${ch.duration} · HD` : 'HD Video'}` : `${ch.pageCount || (ch.pages ? ch.pages.length : 0)} ${txtPagesWord}`}</span>
                     `}
                     <div class="chapter-hub-overlay">
                       <span class="chapter-hub-title">${ch.title}</span>
@@ -2600,7 +2626,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
         ? ((this.activeChapterIndex !== null && this.activeChapterIndex >= 0 && this.activeChapterIndex < item.chapters.length) ? this.activeChapterIndex : 0)
         : 0;
       const activeChapter = hasChapters ? item.chapters[activeChapterIdx] : null;
-      const pages = activeChapter ? activeChapter.pages : (Array.isArray(item.pages) ? item.pages : [item.pages || item.thumbnail]);
+      const pages = activeChapter ? (Array.isArray(activeChapter.pages) ? activeChapter.pages : []) : (Array.isArray(item.pages) ? item.pages : [item.pages || item.thumbnail]);
       const previewLimit = item.previewLimit || 15;
       const isLocked = item.isPaid && !store.isItemUnlocked(item.id);
       const isPurchasedVIP = item.isPaid && store.isItemUnlocked(item.id);
@@ -2609,7 +2635,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
       const isPt = item.language === 'pt' || (Array.isArray(item.language) && item.language.includes('pt'));
       const isEn = item.language === 'en' || item.language === 'all' || (Array.isArray(item.language) && (item.language.includes('en') || item.language.includes('all')));
       
-      const rawDownload = item.downloadUrl || item.videoUrl || (pages && pages[0]) || item.thumbnail;
+      const rawDownload = (activeChapter && activeChapter.videoUrl) || item.downloadUrl || item.videoUrl || (pages && pages[0]) || item.thumbnail;
       const safeDownloadUrl = Array.isArray(rawDownload) ? rawDownload[0] : rawDownload;
 
       const txtCatalog = isPt ? 'Catálogo' : (isEn ? 'Catalog' : 'Catálogo');
@@ -2651,21 +2677,30 @@ function openFullpageComicReader(item, chapterIndex = null) {
           : 'Descargar Cómic Completo (HD)');
 
       if (item.type === 'video') {
+        const activeVideoUrl = (activeChapter && activeChapter.videoUrl) || item.videoUrl || (item.pages && item.pages[0]);
+        const activePosterUrl = (activeChapter && activeChapter.thumbnail) || item.thumbnail;
         return `
           <div class="standalone-comic-page" style="min-height: 100vh; background: var(--bg-dark); color: var(--text-main); position: relative; padding-bottom: 60px;">
             <!-- ExoClick Instant Message Zone 6015134 -->
             ${showAds ? '<ins class="eas6a97888e6" data-zoneid="6015134"></ins>' : ''}
 
             <!-- Top Reader Navbar -->
-            <header class="reader-navbar" style="position: sticky; top: 0; z-index: 100; background: rgba(9, 10, 16, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.25rem;">
-              <div class="reader-title-area" style="display: flex; align-items: center; gap: 0.85rem;">
+            <header class="reader-navbar" style="position: sticky; top: 0; z-index: 100; background: rgba(9, 10, 16, 0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
+              <div class="reader-title-area" style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
                 <button class="btn-secondary" id="back-to-catalog-btn" style="padding: 0.4rem 0.85rem; font-size: 0.88rem; font-weight: 700; border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.1); cursor: pointer;">
-                  <i class="ph-caret-left-bold"></i> ${txtCatalog}
+                  <i class="ph-caret-left-bold"></i> ${hasChapters ? (isEn ? 'All Parts' : 'Ver Partes') : txtCatalog}
                 </button>
-                <span class="reader-comic-title" style="color: #fff; font-size: 1.1rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 280px;">${item.title}</span>
+                <span class="reader-comic-title" style="color: #fff; font-size: 1.05rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;">${item.title}</span>
+                ${hasChapters ? `
+                  <select id="reader-chapter-select" class="reader-chapter-select" aria-label="Select Part">
+                    ${item.chapters.map((ch, cIdx) => `
+                      <option value="${cIdx}" ${cIdx === activeChapterIdx ? 'selected' : ''}>${ch.shortTitle || ch.title} ${ch.isExclusive ? '(VIP 🔒)' : (ch.duration ? `(${ch.duration} HD)` : '(HD)')}</option>
+                    `).join('')}
+                  </select>
+                ` : ''}
               </div>
 
-              <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <div style="display: flex; align-items: center; gap: 0.5rem; margin-left: auto;">
                 ${!isLocked ? `
                   <a href="${safeDownloadUrl}" download target="_blank" class="btn-secondary top-download-btn" style="background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid var(--emerald); font-size: 0.82rem; padding: 0.4rem 0.75rem; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 700; border-radius: var(--radius-md);" title="${txtDownloadHd}">
                     <i class="ph-download-simple"></i> ${txtDownloadHd}
@@ -2696,11 +2731,34 @@ function openFullpageComicReader(item, chapterIndex = null) {
 
               <!-- Video Player Container -->
               <div style="position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); background: #000; box-shadow: 0 15px 50px rgba(0,0,0,0.8);">
-                <video controls autoplay playsinline style="width: 100%; max-height: 75vh; display: block; margin: 0 auto; object-fit: contain;">
-                  <source src="${item.videoUrl || (item.pages && item.pages[0])}" type="video/mp4" />
+                <video controls playsinline preload="metadata" poster="${activePosterUrl}" style="width: 100%; max-height: 75vh; display: block; margin: 0 auto; object-fit: contain;">
+                  <source src="${activeVideoUrl}" type="video/mp4" />
                   Tu navegador no soporta reproducción de video.
                 </video>
               </div>
+              ${activeChapter ? `
+                <div style="margin-top: 0.65rem; display: inline-block; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.78); font-size: 0.8rem; font-weight: 700; padding: 0.25rem 0.85rem; border-radius: 6px;">
+                  1080p HD · ${activeChapter.shortTitle || activeChapter.title}${activeChapter.duration ? ` (${activeChapter.duration})` : ''}
+                </div>
+              ` : ''}
+
+              ${hasChapters ? `
+                <div style="width: 90%; max-width: 600px; margin: 1.5rem auto 0 auto; display: flex; align-items: center; justify-content: center; gap: 0.75rem; flex-wrap: wrap;">
+                  ${activeChapterIdx > 0 ? `
+                    <button type="button" class="btn-secondary reader-switch-chapter-btn" data-chapter-idx="${activeChapterIdx - 1}" style="padding: 0.75rem 1.2rem; font-weight: 700; cursor: pointer;">
+                      <i class="ph-caret-left-bold"></i> ${item.chapters[activeChapterIdx - 1].shortTitle || 'Part ' + activeChapterIdx}
+                    </button>
+                  ` : ''}
+                  <button type="button" class="btn-secondary" id="reader-all-chapters-btn" style="padding: 0.75rem 1.2rem; font-weight: 700; cursor: pointer;">
+                    <i class="ph-list-bullets-bold"></i> ${isEn ? 'All Parts' : 'Ver Partes'}
+                  </button>
+                  ${activeChapterIdx < item.chapters.length - 1 ? `
+                    <button type="button" class="btn-primary reader-switch-chapter-btn" data-chapter-idx="${activeChapterIdx + 1}" style="padding: 0.75rem 1.35rem; font-weight: 800; cursor: pointer;">
+                      ${item.chapters[activeChapterIdx + 1].isExclusive ? `<i class="ph-lock-key-bold"></i> ${item.chapters[activeChapterIdx + 1].shortTitle || 'Part ' + (activeChapterIdx + 2)} (VIP)` : `${item.chapters[activeChapterIdx + 1].shortTitle || 'Part ' + (activeChapterIdx + 2)}`} <i class="ph-caret-right-bold"></i>
+                    </button>
+                  ` : ''}
+                </div>
+              ` : ''}
 
               ${showAds ? `
                 <!-- Sponsored Ads BELOW Video Player -->

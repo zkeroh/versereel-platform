@@ -4,13 +4,18 @@
 
   <url>
     <loc>https://xzkero.com/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://xzkero.com/assets/my-best-friends-mom-cover.jpg</image:loc>
-      <image:title>My Best Friend&apos;s Mom — Episode 1 — Xzkero</image:title>
-      <image:caption>Watch My Best Friend&apos;s Mom Episode 1 in full 1080p HD free online on Xzkero.</image:caption>
+      <image:loc>https://xzkero.com/assets/my-best-friends-mom-ep1-thumb.jpg</image:loc>
+      <image:title>My Best Friend&apos;s Mom — Part 1 — Xzkero</image:title>
+      <image:caption>Watch My Best Friend&apos;s Mom Part 1 in full 1080p HD free online on Xzkero.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://xzkero.com/assets/my-best-friends-mom-ep2-thumb.jpg</image:loc>
+      <image:title>My Best Friend&apos;s Mom — Part 2 — Xzkero</image:title>
+      <image:caption>Watch My Best Friend&apos;s Mom Part 2 in full 1080p HD free online on Xzkero.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://xzkero.com/assets/SM01.jpg</image:loc>
@@ -170,9 +175,20 @@
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://xzkero.com/assets/my-best-friends-mom-cover.jpg</image:loc>
-      <image:title>My Best Friend&apos;s Mom — Episode 1 — Xzkero</image:title>
-      <image:caption>Watch My Best Friend&apos;s Mom Episode 1 in full 1080p HD free online on Xzkero.</image:caption>
+      <image:loc>https://xzkero.com/assets/my-best-friends-mom-ep1-thumb.jpg</image:loc>
+      <image:title>My Best Friend&apos;s Mom — Part 1 — Xzkero</image:title>
+      <image:caption>Watch My Best Friend&apos;s Mom Part 1 in full 1080p HD free online on Xzkero.</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://xzkero.com/comics/my-best-friends-mom-part-2.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://xzkero.com/assets/my-best-friends-mom-ep2-thumb.jpg</image:loc>
+      <image:title>My Best Friend&apos;s Mom — Part 2 — Xzkero</image:title>
+      <image:caption>Watch My Best Friend&apos;s Mom Part 2 in full 1080p HD free online on Xzkero.</image:caption>
     </image:image>
   </url>
   <url>
