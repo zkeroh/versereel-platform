@@ -59,6 +59,18 @@
           date: "New",
           views: 920,
           isNew: true
+        },
+        {
+          part: 3,
+          title: "3 . Part 3",
+          shortTitle: "Part 3",
+          thumbnail: "assets/my-best-friends-mom-ep3-vip.jpg",
+          isExclusive: true,
+          isBlurred: true,
+          date: "Exclusive",
+          views: 0,
+          isNew: true,
+          pages: []
         }
       ],
       views: 1850,
@@ -1100,6 +1112,11 @@
   }
   window.openExclusivePartModal = openExclusivePartModal;
 
+  function getItemQueryKey(item) {
+    return (item && item.type === 'video') ? 'video' : 'comic';
+  }
+  window.getItemQueryKey = getItemQueryKey;
+
 function openFullpageComicReader(item, chapterIndex = null) {
     try {
       localStorage.setItem('pending_unlock_comic', item.id);
@@ -1120,9 +1137,10 @@ function openFullpageComicReader(item, chapterIndex = null) {
       window.appInstance.activeComic = item;
       window.appInstance.currentPageIndex = 0;
 
+      const qKey = getItemQueryKey(item);
       const targetSearch = (hasChapters && window.appInstance.activeChapterIndex !== null)
-        ? `?comic=${item.id}&part=${window.appInstance.activeChapterIndex + 1}`
-        : `?comic=${item.id}`;
+        ? `?${qKey}=${item.id}&part=${window.appInstance.activeChapterIndex + 1}`
+        : `?${qKey}=${item.id}`;
       if (window.location.search !== targetSearch) {
         history.pushState({}, '', targetSearch);
       }
@@ -1846,7 +1864,9 @@ function openFullpageComicReader(item, chapterIndex = null) {
     containerEl.querySelectorAll('.copy-ad-link-btn').forEach(btn => {
       btn.onclick = () => {
         const id = btn.dataset.id;
-        const adUrl = `${window.location.origin}${window.location.pathname}?comic=${id}&utm_source=social_ad`;
+        const itemObj = store.getItems().find(i => i.id === id);
+        const qKey = getItemQueryKey(itemObj);
+        const adUrl = `${window.location.origin}${window.location.pathname}?${qKey}=${id}&utm_source=social_ad`;
         navigator.clipboard.writeText(adUrl).catch(() => {});
         showToast(`¡Link de Anuncio copiado! ${adUrl}`);
       };
@@ -1855,7 +1875,9 @@ function openFullpageComicReader(item, chapterIndex = null) {
     containerEl.querySelectorAll('.copy-mp-link-btn').forEach(btn => {
       btn.onclick = () => {
         const id = btn.dataset.id;
-        const mpUrl = `${window.location.origin}${window.location.pathname}?comic=${id}&status=approved`;
+        const itemObj = store.getItems().find(i => i.id === id);
+        const qKey = getItemQueryKey(itemObj);
+        const mpUrl = `${window.location.origin}${window.location.pathname}?${qKey}=${id}&status=approved`;
         navigator.clipboard.writeText(mpUrl).catch(() => {});
         showToast(`🔗 ¡Link de Retorno MercadoPago/PayPal copiado! Pégalo en tu URL de Éxito: ${mpUrl}`);
       };
@@ -1886,7 +1908,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
     }
 
     const params = new URLSearchParams(window.location.search);
-    const comicParam = params.get('comic') || '';
+    const comicParam = params.get('video') || params.get('microserie') || params.get('comic') || '';
     const userLang = navigator.language || navigator.userLanguage || '';
     const isEn = comicParam.toLowerCase().includes('lemonade') || userLang.toLowerCase().startsWith('en');
 
@@ -2003,6 +2025,8 @@ function openFullpageComicReader(item, chapterIndex = null) {
       }
 
       const comicParam = (
+        params.get('video') ||
+        params.get('microserie') ||
         params.get('comic') || 
         params.get('unlock') || 
         params.get('id') || 
@@ -2249,7 +2273,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                 </div>
               ` : filtered.map(item => `
                 <div class="media-card" data-id="${item.id}">
-                  <a href="${(Array.isArray(item.chapters) && item.chapters.length > 0) ? `?comic=${item.id}` : `comics/${item.id}.html`}" class="card-main-link" data-id="${item.id}" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1;">
+                  <a href="${(Array.isArray(item.chapters) && item.chapters.length > 0) ? `?${getItemQueryKey(item)}=${item.id}` : `comics/${item.id}.html`}" class="card-main-link" data-id="${item.id}" style="text-decoration: none; color: inherit; display: flex; flex-direction: column; flex: 1;">
                     <div class="card-thumb-wrapper">
                       <img src="${item.thumbnail}" class="card-thumb" alt="${item.title}" />
                       <div class="card-badge-top">
@@ -2536,7 +2560,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
             <!-- Chapters Cards Grid (Part 1, Part 2, Part 3 Left-to-Right) -->
             <div class="chapters-grid">
               ${chapters.map(ch => `
-                <a href="?comic=${item.id}&part=${ch.part}" class="chapter-hub-card" data-part="${ch.part}">
+                <a href="?${getItemQueryKey(item)}=${item.id}&part=${ch.part}" class="chapter-hub-card" data-part="${ch.part}">
                   <div class="chapter-hub-thumb-wrap">
                     <img src="${ch.thumbnail}" alt="${item.title} ${ch.title}" class="chapter-hub-thumb ${ch.isBlurred || ch.isExclusive ? 'is-blurred' : ''}" />
                     ${ch.isExclusive ? `
@@ -2590,7 +2614,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
       const goBackToCatalog = () => {
         this.activeComic = null;
         this.activeChapterIndex = null;
-        if (window.location.search.includes('comic=')) {
+        if (/[?&](comic|video|microserie)=/.test(window.location.search)) {
           history.pushState({}, '', window.location.pathname);
         }
         this.render();
@@ -3062,7 +3086,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
       const closeStandaloneReader = () => {
         this.activeComic = null;
         this.activeChapterIndex = null;
-        if (window.location.search.includes('comic=')) {
+        if (/[?&](comic|video|microserie)=/.test(window.location.search)) {
           history.pushState({}, '', window.location.pathname);
         }
         this.render();
@@ -3071,7 +3095,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
 
       const goToChaptersHub = () => {
         this.activeChapterIndex = null;
-        history.pushState({}, '', `?comic=${item.id}`);
+        history.pushState({}, '', `?${getItemQueryKey(item)}=${item.id}`);
         this.render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       };
@@ -3199,7 +3223,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
       root.querySelectorAll('.social-share-btn').forEach(btn => {
         btn.onclick = () => {
           const action = btn.dataset.action;
-          const shareUrl = window.location.origin + window.location.pathname + '?comic=' + item.id;
+          const shareUrl = window.location.origin + window.location.pathname + '?' + getItemQueryKey(item) + '=' + item.id;
           const shareText = `🔥 Lee el cómic "${item.title}" gratis e incensurado en Xzkero:`;
 
           if (action === 'wa') {
@@ -3383,7 +3407,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
 window.addEventListener('popstate', () => {
   if (window.appInstance) {
     const params = new URLSearchParams(window.location.search);
-    const comicId = params.get('comic') || params.get('unlock') || params.get('id');
+    const comicId = params.get('video') || params.get('microserie') || params.get('comic') || params.get('unlock') || params.get('id');
     if (comicId) {
       const items = store.getItems();
       const norm = comicId.toLowerCase().trim();
