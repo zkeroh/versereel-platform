@@ -58,7 +58,7 @@
           duration: "1:00",
           date: "New",
           views: 920,
-          isNew: true
+          isNew: false
         },
         {
           part: 3,
