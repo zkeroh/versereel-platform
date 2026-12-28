@@ -13,7 +13,7 @@ def load_urls():
     tree = ET.parse(os.path.join(ROOT, "sitemap.xml"))
     urls = []
     for el in tree.iter():
-        if el.tag.endswith("}loc") and el.text:
+        if el.tag == "{http://www.sitemaps.org/schemas/sitemap/0.9}loc" and el.text:
             u = el.text.strip()
             if u.startswith(f"https://{HOST}/") and u not in urls:
                 urls.append(u)
