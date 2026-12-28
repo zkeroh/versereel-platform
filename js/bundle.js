@@ -88,88 +88,88 @@
       isPaid: false,
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/SM01.jpg",
-      thumbnail: "assets/SM01.jpg",
+      downloadUrl: "assets/super-moms-help-zkero-p1-01.jpg",
+      thumbnail: "assets/super-moms-help-zkero-p1-01.jpg",
       chapters: [
         {
           part: 1,
           title: "1 . Part 1",
           shortTitle: "Part 1",
-          thumbnail: "assets/SM01.jpg",
+          thumbnail: "assets/super-moms-help-zkero-p1-01.jpg",
           pageCount: 28,
           date: "Nov 2026",
           views: 2110,
           isNew: false,
           pages: [
-            'assets/SM01.jpg',
-            'assets/SM02.jpg',
-            'assets/SM03.jpg',
-            'assets/SM04.jpg',
-            'assets/SM05.jpg',
-            'assets/SM06.jpg',
-            'assets/SM07.jpg',
-            'assets/SM08.jpg',
-            'assets/SM09.jpg',
-            'assets/SM10.jpg',
-            'assets/SM11.jpg',
-            'assets/SM12.jpg',
-            'assets/SM13.jpg',
-            'assets/SM14.jpg',
-            'assets/SM15.jpg',
-            'assets/SM16.jpg',
-            'assets/SM17.jpg',
-            'assets/SM18.jpg',
-            'assets/SM19.jpg',
-            'assets/SM20.jpg',
-            'assets/SM21.jpg',
-            'assets/SM22.jpg',
-            'assets/SM23.jpg',
-            'assets/SM24.jpg',
-            'assets/SM25.jpg',
-            'assets/SM26.jpg',
-            'assets/SM27.jpg',
-            'assets/SM28.jpg'
+            'assets/super-moms-help-zkero-p1-01.jpg',
+            'assets/super-moms-help-zkero-p1-02.jpg',
+            'assets/super-moms-help-zkero-p1-03.jpg',
+            'assets/super-moms-help-zkero-p1-04.jpg',
+            'assets/super-moms-help-zkero-p1-05.jpg',
+            'assets/super-moms-help-zkero-p1-06.jpg',
+            'assets/super-moms-help-zkero-p1-07.jpg',
+            'assets/super-moms-help-zkero-p1-08.jpg',
+            'assets/super-moms-help-zkero-p1-09.jpg',
+            'assets/super-moms-help-zkero-p1-10.jpg',
+            'assets/super-moms-help-zkero-p1-11.jpg',
+            'assets/super-moms-help-zkero-p1-12.jpg',
+            'assets/super-moms-help-zkero-p1-13.jpg',
+            'assets/super-moms-help-zkero-p1-14.jpg',
+            'assets/super-moms-help-zkero-p1-15.jpg',
+            'assets/super-moms-help-zkero-p1-16.jpg',
+            'assets/super-moms-help-zkero-p1-17.jpg',
+            'assets/super-moms-help-zkero-p1-18.jpg',
+            'assets/super-moms-help-zkero-p1-19.jpg',
+            'assets/super-moms-help-zkero-p1-20.jpg',
+            'assets/super-moms-help-zkero-p1-21.jpg',
+            'assets/super-moms-help-zkero-p1-22.jpg',
+            'assets/super-moms-help-zkero-p1-23.jpg',
+            'assets/super-moms-help-zkero-p1-24.jpg',
+            'assets/super-moms-help-zkero-p1-25.jpg',
+            'assets/super-moms-help-zkero-p1-26.jpg',
+            'assets/super-moms-help-zkero-p1-27.jpg',
+            'assets/super-moms-help-zkero-p1-28.jpg'
           ]
         },
         {
           part: 2,
           title: "2 . Part 2",
           shortTitle: "Part 2",
-          thumbnail: "assets/SM201.jpg",
+          thumbnail: "assets/super-moms-help-zkero-p2-01.jpg",
           date: "New",
           views: 1240,
           isNew: false,
           pages: [
-            'assets/SM201.jpg',
-            'assets/SM202.jpg',
-            'assets/SM203.jpg',
-            'assets/SM204.jpg',
-            'assets/SM205.jpg',
-            'assets/SM206.jpg',
-            'assets/SM207.jpg',
-            'assets/SM208.jpg',
-            'assets/SM209.jpg',
-            'assets/SM210.jpg',
-            'assets/SM211.jpg',
-            'assets/SM212.jpg',
-            'assets/SM213.jpg',
-            'assets/SM214.jpg',
-            'assets/SM215.jpg',
-            'assets/SM216.jpg',
-            'assets/SM217.jpg',
-            'assets/SM218.jpg',
-            'assets/SM219.jpg',
-            'assets/SM220.jpg',
-            'assets/SM221.jpg',
-            'assets/SM222.jpg',
-            'assets/SM223.jpg'
+            'assets/super-moms-help-zkero-p2-01.jpg',
+            'assets/super-moms-help-zkero-p2-02.jpg',
+            'assets/super-moms-help-zkero-p2-03.jpg',
+            'assets/super-moms-help-zkero-p2-04.jpg',
+            'assets/super-moms-help-zkero-p2-05.jpg',
+            'assets/super-moms-help-zkero-p2-06.jpg',
+            'assets/super-moms-help-zkero-p2-07.jpg',
+            'assets/super-moms-help-zkero-p2-08.jpg',
+            'assets/super-moms-help-zkero-p2-09.jpg',
+            'assets/super-moms-help-zkero-p2-10.jpg',
+            'assets/super-moms-help-zkero-p2-11.jpg',
+            'assets/super-moms-help-zkero-p2-12.jpg',
+            'assets/super-moms-help-zkero-p2-13.jpg',
+            'assets/super-moms-help-zkero-p2-14.jpg',
+            'assets/super-moms-help-zkero-p2-15.jpg',
+            'assets/super-moms-help-zkero-p2-16.jpg',
+            'assets/super-moms-help-zkero-p2-17.jpg',
+            'assets/super-moms-help-zkero-p2-18.jpg',
+            'assets/super-moms-help-zkero-p2-19.jpg',
+            'assets/super-moms-help-zkero-p2-20.jpg',
+            'assets/super-moms-help-zkero-p2-21.jpg',
+            'assets/super-moms-help-zkero-p2-22.jpg',
+            'assets/super-moms-help-zkero-p2-23.jpg'
           ]
         },
         {
           part: 3,
           title: "3 . Part 3",
           shortTitle: "Part 3",
-          thumbnail: "assets/SM300.jpg",
+          thumbnail: "assets/super-moms-help-zkero-p3-vip.jpg",
           isExclusive: true,
           isBlurred: true,
           date: "Exclusive",
@@ -179,34 +179,34 @@
         }
       ],
       pages: [
-        'assets/SM01.jpg',
-        'assets/SM02.jpg',
-        'assets/SM03.jpg',
-        'assets/SM04.jpg',
-        'assets/SM05.jpg',
-        'assets/SM06.jpg',
-        'assets/SM07.jpg',
-        'assets/SM08.jpg',
-        'assets/SM09.jpg',
-        'assets/SM10.jpg',
-        'assets/SM11.jpg',
-        'assets/SM12.jpg',
-        'assets/SM13.jpg',
-        'assets/SM14.jpg',
-        'assets/SM15.jpg',
-        'assets/SM16.jpg',
-        'assets/SM17.jpg',
-        'assets/SM18.jpg',
-        'assets/SM19.jpg',
-        'assets/SM20.jpg',
-        'assets/SM21.jpg',
-        'assets/SM22.jpg',
-        'assets/SM23.jpg',
-        'assets/SM24.jpg',
-        'assets/SM25.jpg',
-        'assets/SM26.jpg',
-        'assets/SM27.jpg',
-        'assets/SM28.jpg'
+        'assets/super-moms-help-zkero-p1-01.jpg',
+        'assets/super-moms-help-zkero-p1-02.jpg',
+        'assets/super-moms-help-zkero-p1-03.jpg',
+        'assets/super-moms-help-zkero-p1-04.jpg',
+        'assets/super-moms-help-zkero-p1-05.jpg',
+        'assets/super-moms-help-zkero-p1-06.jpg',
+        'assets/super-moms-help-zkero-p1-07.jpg',
+        'assets/super-moms-help-zkero-p1-08.jpg',
+        'assets/super-moms-help-zkero-p1-09.jpg',
+        'assets/super-moms-help-zkero-p1-10.jpg',
+        'assets/super-moms-help-zkero-p1-11.jpg',
+        'assets/super-moms-help-zkero-p1-12.jpg',
+        'assets/super-moms-help-zkero-p1-13.jpg',
+        'assets/super-moms-help-zkero-p1-14.jpg',
+        'assets/super-moms-help-zkero-p1-15.jpg',
+        'assets/super-moms-help-zkero-p1-16.jpg',
+        'assets/super-moms-help-zkero-p1-17.jpg',
+        'assets/super-moms-help-zkero-p1-18.jpg',
+        'assets/super-moms-help-zkero-p1-19.jpg',
+        'assets/super-moms-help-zkero-p1-20.jpg',
+        'assets/super-moms-help-zkero-p1-21.jpg',
+        'assets/super-moms-help-zkero-p1-22.jpg',
+        'assets/super-moms-help-zkero-p1-23.jpg',
+        'assets/super-moms-help-zkero-p1-24.jpg',
+        'assets/super-moms-help-zkero-p1-25.jpg',
+        'assets/super-moms-help-zkero-p1-26.jpg',
+        'assets/super-moms-help-zkero-p1-27.jpg',
+        'assets/super-moms-help-zkero-p1-28.jpg'
       ],
       views: 2110,
       tags: ["super moms help porn comic", "superhero milf comic", "milftoon", "milf sex comic", "adult webtoon 18+", "uncensored porn comic", "free sex comic english", "xzkero", "patreon zkero"],
@@ -222,9 +222,9 @@
       description: "Inoue Orihime Big Boobs uncensored Bleach 2D fan art featuring Orihime and Uryu Ishida. View free 18+ anime art in HD on XZKERO.",
       isPaid: false,
       price: 0,
-      downloadUrl: "assets/orihime-big-boobs.jpg",
-      thumbnail: "assets/orihime-big-boobs.jpg",
-      pages: ['assets/orihime-big-boobs.jpg'],
+      downloadUrl: "assets/inoue-orihime-big-boobs-bleach-hentai-zkero.jpg",
+      thumbnail: "assets/inoue-orihime-big-boobs-bleach-hentai-zkero.jpg",
+      pages: ['assets/inoue-orihime-big-boobs-bleach-hentai-zkero.jpg'],
       views: 1200,
       tags: ["inoue orihime big boobs", "orihime porn", "orihime hentai", "bleach 18+", "orihime uryu", "uncensored bleach hentai", "anime art", "xzkero"],
       createdAt: new Date().toISOString()
@@ -240,13 +240,13 @@
       isPaid: false,
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/TS1.jpg",
-      thumbnail: "assets/TS1.jpg",
+      downloadUrl: "assets/spell-on-mom-zkero-01.jpg",
+      thumbnail: "assets/spell-on-mom-zkero-01.jpg",
       pages: [
-        'assets/TS1.jpg',
-        'assets/TS2.jpg',
-        'assets/TS3.jpg',
-        'assets/TS4.jpg'
+        'assets/spell-on-mom-zkero-01.jpg',
+        'assets/spell-on-mom-zkero-02.jpg',
+        'assets/spell-on-mom-zkero-03.jpg',
+        'assets/spell-on-mom-zkero-04.jpg'
       ],
       views: 2040,
       tags: ["spell on mom porn comic", "milftoon", "milf sex comic", "adult webtoon 18+", "uncensored porn comic", "free sex comic english", "xzkero", "patreon zkero"],
@@ -263,14 +263,14 @@
       isPaid: false,
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/MP0.jpg",
-      thumbnail: "assets/MP0.jpg",
+      downloadUrl: "assets/moms-punishment-zkero-01.jpg",
+      thumbnail: "assets/moms-punishment-zkero-01.jpg",
       pages: [
-        'assets/MP0.jpg',
-        'assets/MP1.jpg',
-        'assets/MP2.jpg',
-        'assets/MP3.jpg',
-        'assets/MP4.jpg'
+        'assets/moms-punishment-zkero-01.jpg',
+        'assets/moms-punishment-zkero-02.jpg',
+        'assets/moms-punishment-zkero-03.jpg',
+        'assets/moms-punishment-zkero-04.jpg',
+        'assets/moms-punishment-zkero-05.jpg'
       ],
       views: 1980,
       tags: ["moms punishment porn comic", "milftoon", "milf sex comic", "adult webtoon 18+", "uncensored porn comic", "free sex comic english", "xzkero", "patreon zkero"],
@@ -287,17 +287,17 @@
       isPaid: false,
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/SIL0.jpg",
-      thumbnail: "assets/SIL0.jpg",
+      downloadUrl: "assets/helping-my-sister-in-law-zkero-01.jpg",
+      thumbnail: "assets/helping-my-sister-in-law-zkero-01.jpg",
       pages: [
-        'assets/SIL0.jpg',
-        'assets/SIL1.jpg',
-        'assets/SIL2.jpg',
-        'assets/SIL3.jpg',
-        'assets/SIL4.jpg',
-        'assets/SIL5.jpg',
-        'assets/SIL6.jpg',
-        'assets/SIL7.jpg'
+        'assets/helping-my-sister-in-law-zkero-01.jpg',
+        'assets/helping-my-sister-in-law-zkero-02.jpg',
+        'assets/helping-my-sister-in-law-zkero-03.jpg',
+        'assets/helping-my-sister-in-law-zkero-04.jpg',
+        'assets/helping-my-sister-in-law-zkero-05.jpg',
+        'assets/helping-my-sister-in-law-zkero-06.jpg',
+        'assets/helping-my-sister-in-law-zkero-07.jpg',
+        'assets/helping-my-sister-in-law-zkero-08.jpg'
       ],
       views: 1920,
       tags: ["helping my sister in law", "sister in law sex comic", "taboo comic", "porn comic", "adult webtoon 18+", "uncensored porn comic", "free sex comic english", "xzkero", "patreon zkero"],
@@ -314,9 +314,9 @@
       isPaid: false,
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/P0.jpg",
-      thumbnail: "assets/P0.jpg",
-      pages: ['assets/P0.jpg', 'assets/P1.jpg', 'assets/P2.jpg', 'assets/P3.jpg'],
+      downloadUrl: "assets/twister-with-sister-zkero-01.jpg",
+      thumbnail: "assets/twister-with-sister-zkero-01.jpg",
+      pages: ['assets/twister-with-sister-zkero-01.jpg', 'assets/twister-with-sister-zkero-02.jpg', 'assets/twister-with-sister-zkero-03.jpg', 'assets/twister-with-sister-zkero-04.jpg'],
       views: 1850,
       tags: ["twister with sister", "sister sex comic", "taboo comic", "porn comic", "adult webtoon 18+", "uncensored porn comic", "free sex comic english", "xzkero", "patreon zkero"],
       createdAt: new Date().toISOString()
@@ -332,9 +332,9 @@
       isPaid: false,
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/NT1.jpg",
-      thumbnail: "assets/NT1.jpg",
-      pages: ['assets/NT1.jpg', 'assets/NT2.jpg', 'assets/NT3.jpg', 'assets/NT4.jpg'],
+      downloadUrl: "assets/new-toy-zkero-01.jpg",
+      thumbnail: "assets/new-toy-zkero-01.jpg",
+      pages: ['assets/new-toy-zkero-01.jpg', 'assets/new-toy-zkero-02.jpg', 'assets/new-toy-zkero-03.jpg', 'assets/new-toy-zkero-04.jpg'],
       views: 1720,
       tags: ["new toy porn comic", "ai reality alter comic", "sex comic", "adult webtoon 18+", "uncensored porn comic", "free sex comic english", "xzkero", "patreon zkero"],
       createdAt: new Date().toISOString()
@@ -350,9 +350,9 @@
       isPaid: false,
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/D10.jpg",
-      thumbnail: "assets/D10.jpg",
-      pages: ['assets/D10.jpg', 'assets/D11.jpg', 'assets/D12.jpg', 'assets/D13.jpg', 'assets/D14.jpg'],
+      downloadUrl: "assets/moms-page-zkero-01.jpg",
+      thumbnail: "assets/moms-page-zkero-01.jpg",
+      pages: ['assets/moms-page-zkero-01.jpg', 'assets/moms-page-zkero-02.jpg', 'assets/moms-page-zkero-03.jpg', 'assets/moms-page-zkero-04.jpg', 'assets/moms-page-zkero-05.jpg'],
       views: 1640,
       tags: ["moms secret porn comic", "milftoon", "milf sex comic", "adult webtoon 18+", "uncensored porn comic", "free sex comic english", "xzkero", "patreon zkero"],
       createdAt: new Date().toISOString()
@@ -368,9 +368,9 @@
       isPaid: false,
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/C3.jpg",
-      thumbnail: "assets/C1.jpg",
-      pages: ['assets/C1.jpg', 'assets/C2.jpg', 'assets/C3.jpg', 'assets/C4.jpg'],
+      downloadUrl: "assets/the-delivery-fee-zkero-03.jpg",
+      thumbnail: "assets/the-delivery-fee-zkero-01.jpg",
+      pages: ['assets/the-delivery-fee-zkero-01.jpg', 'assets/the-delivery-fee-zkero-02.jpg', 'assets/the-delivery-fee-zkero-03.jpg', 'assets/the-delivery-fee-zkero-04.jpg'],
       views: 1520,
       tags: ["special delivery porn comic", "delivery guy adult comic", "sex comic", "adult webtoon 18+", "uncensored porn comic", "free sex comic english", "xzkero", "patreon zkero"],
       createdAt: new Date().toISOString()
@@ -386,9 +386,9 @@
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/D3.gif",
-      thumbnail: "assets/D3.jpg",
-      pages: ['assets/D0.jpg', 'assets/D1.jpg', 'assets/D2.jpg', 'assets/D3.jpg', 'assets/D3.gif', 'assets/D4.jpg', 'assets/D5.jpg', 'assets/D6.jpg', 'assets/D6.gif'],
+      downloadUrl: "assets/dexters-mom-zkero-anim.gif",
+      thumbnail: "assets/dexters-mom-zkero-04.jpg",
+      pages: ['assets/dexters-mom-zkero-01.jpg', 'assets/dexters-mom-zkero-02.jpg', 'assets/dexters-mom-zkero-03.jpg', 'assets/dexters-mom-zkero-04.jpg', 'assets/dexters-mom-zkero-anim.gif', 'assets/dexters-mom-zkero-05.jpg', 'assets/dexters-mom-zkero-06.jpg', 'assets/dexters-mom-zkero-07.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["dexters mom porn", "dexters mom sex comic", "dexters mom hentai", "dexters mom 18+", "dexters mom uncensored", "dexters mom", "porn comic", "webtoon 18", "xzkero", "quadrinhos adultos dexters mom", "hentai art", "3d", "dexter porn", "dexter hentai"],
@@ -405,9 +405,9 @@
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/TsunadexRaikage06.gif",
-      thumbnail: "assets/TsunadexRaikage01.jpg",
-      pages: ['assets/TsunadexRaikage01.jpg', 'assets/TsunadexRaikage02.jpg', 'assets/TsunadexRaikage03.jpg', 'assets/TsunadexRaikage04.jpg', 'assets/TsunadexRaikage05.jpg', 'assets/TsunadexRaikage06.gif', 'assets/TsunadexRaikage07.jpg'],
+      downloadUrl: "assets/tsunade-x-raikage-hentai-zkero-06.gif",
+      thumbnail: "assets/tsunade-x-raikage-hentai-zkero-01.jpg",
+      pages: ['assets/tsunade-x-raikage-hentai-zkero-01.jpg', 'assets/tsunade-x-raikage-hentai-zkero-02.jpg', 'assets/tsunade-x-raikage-hentai-zkero-03.jpg', 'assets/tsunade-x-raikage-hentai-zkero-04.jpg', 'assets/tsunade-x-raikage-hentai-zkero-05.jpg', 'assets/tsunade-x-raikage-hentai-zkero-06.gif', 'assets/tsunade-x-raikage-hentai-zkero-07.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["tsunade porn", "tsunade sex comic", "tsunade hentai", "naruto 18+", "tsunade uncensored", "tsunade raikage", "porn comic", "webtoon 18", "xzkero", "quadrinhos adultos tsunade", "hentai art", "2d", "raikage porn", "raikage hentai"],
@@ -424,9 +424,9 @@
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/B7.mp4",
-      thumbnail: "assets/B3.jpg",
-      pages: ['assets/B1.jpg', 'assets/B2.jpg', 'assets/B3.jpg', 'assets/B4.jpg', 'assets/B5.jpg', 'assets/B6.jpg', 'assets/B7.gif'],
+      downloadUrl: "assets/bulma-journey-to-namek-hentai-zkero-07.mp4",
+      thumbnail: "assets/bulma-journey-to-namek-hentai-zkero-03.jpg",
+      pages: ['assets/bulma-journey-to-namek-hentai-zkero-01.jpg', 'assets/bulma-journey-to-namek-hentai-zkero-02.jpg', 'assets/bulma-journey-to-namek-hentai-zkero-03.jpg', 'assets/bulma-journey-to-namek-hentai-zkero-04.jpg', 'assets/bulma-journey-to-namek-hentai-zkero-05.jpg', 'assets/bulma-journey-to-namek-hentai-zkero-06.jpg', 'assets/bulma-journey-to-namek-hentai-zkero-07.gif'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["bulma porn", "bulma sex comic", "bulma hentai", "dragon ball z 18+", "bulma 3d uncensored", "bulma krillin", "porn comic", "webtoon 18", "xzkero", "quadrinhos adultos bulma", "hentai art", "3d"],
@@ -443,9 +443,9 @@
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/ms1.jpg",
-      thumbnail: "assets/ms0.jpg",
-      pages: ['assets/ms1.jpg', 'assets/ms2.jpg', 'assets/ms3.jpg', 'assets/ms4.jpg'],
+      downloadUrl: "assets/mindy-simmons-porn-comic-zkero-01.jpg",
+      thumbnail: "assets/mindy-simmons-porn-comic-zkero-00.jpg",
+      pages: ['assets/mindy-simmons-porn-comic-zkero-01.jpg', 'assets/mindy-simmons-porn-comic-zkero-02.jpg', 'assets/mindy-simmons-porn-comic-zkero-03.jpg', 'assets/mindy-simmons-porn-comic-zkero-04.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["mindy simmons porn", "mindy simmons sex comic", "the simpsons porn comic", "simpsons hentai", "mindy simmons uncensored", "the simpsons 18+", "porn comic", "webtoon 18", "xzkero", "the simpsons 2d", "hentai art"],
@@ -462,9 +462,9 @@
       isPaid: false,
       price: 0,
       previewLimit: 999,
-      downloadUrl: "assets/B08.jpg",
-      thumbnail: "assets/B08.jpg",
-      pages:  Array.from({ length: 11 }, (_, i) => `assets/B${String(i+1).padStart(2, '0')}.jpg`),
+      downloadUrl: "assets/yhwachs-revenge-bleach-hentai-zkero-08.jpg",
+      thumbnail: "assets/yhwachs-revenge-bleach-hentai-zkero-08.jpg",
+      pages:  Array.from({ length: 11 }, (_, i) => `assets/yhwachs-revenge-bleach-hentai-zkero-${String(i+1).padStart(2, '0')}.jpg`),
       views: 10142,
       tags: ["bleach porn comic", "rukia porn", "orihime hentai", "yhwach revenge bleach", "bleach 18+", "uncensored bleach hentai", "porn comic free", "netorare comic", "adult webtoon", "xzkero"],
       createdAt: new Date().toISOString()
@@ -482,8 +482,8 @@
       previewLimit: 999,
       paypalUrl: "https://www.paypal.com/ncp/payment/9HXQWPQ38FV9G",
       downloadUrl: "assets/NO INTERNET COMPLETO.pdf",
-      thumbnail: "assets/ENICOVER.jpg",
-      pages: ['assets/ENICOVER.jpg', ...Array.from({ length: 41 }, (_, i) => `assets/ENI${String(i + 1).padStart(2, '0')}.jpg`)],
+      thumbnail: "assets/moms-secret-en-zkero-00.jpg",
+      pages: ['assets/moms-secret-en-zkero-00.jpg', ...Array.from({ length: 41 }, (_, i) => `assets/moms-secret-en-zkero-${String(i + 1).padStart(2, '0')}.jpg`)],
       views: 10142,
       tags: ["moms secret porn comic", "milftoon no internet", "milf porn comic", "incest sex comic", "adult webtoon 18+", "free porn comic english", "uncensored milftoon", "xzkero"],
       createdAt: new Date().toISOString()
@@ -498,9 +498,9 @@
       description: "Mai 3D uncensored Dragon Ball porn art and sex image. Free Dragon Ball Z 18+ hentai art on XZKERO.",
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
-      downloadUrl: "assets/mai2.jpg",
-      thumbnail: "assets/mai2.jpg",
-      pages: ['assets/mai.jpg', 'assets/mai3.jpg', 'assets/mai2.jpg'],
+      downloadUrl: "assets/mai-dragon-ball-3d-hentai-zkero-02.jpg",
+      thumbnail: "assets/mai-dragon-ball-3d-hentai-zkero-02.jpg",
+      pages: ['assets/mai-dragon-ball-3d-hentai-zkero-01.jpg', 'assets/mai-dragon-ball-3d-hentai-zkero-03.jpg', 'assets/mai-dragon-ball-3d-hentai-zkero-02.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["mai dragon ball porn", "mai 3d hentai", "dragon ball z 18+", "mai sex art", "uncensored dragon ball hentai", "porn image 3d", "xzkero"],
@@ -516,9 +516,9 @@
       description: "Mari Kurihara 3D Prison School uncensored porn art and sex image. Free 18+ adult anime hentai art on XZKERO.",
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
-      downloadUrl: "assets/mari.jpg",
-      thumbnail: "assets/mari.jpg",
-      pages: ['assets/mari1.jpg', 'assets/mari.jpg'],
+      downloadUrl: "assets/mari-kurihara-3d-hentai-zkero-02.jpg",
+      thumbnail: "assets/mari-kurihara-3d-hentai-zkero-02.jpg",
+      pages: ['assets/mari-kurihara-3d-hentai-zkero-01.jpg', 'assets/mari-kurihara-3d-hentai-zkero-02.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["mari kurihara porn", "prison school hentai", "mari kurihara 3d", "prison school 18+", "uncensored anime porn art", "xzkero"],
@@ -536,8 +536,8 @@
       price: 0,
       previewLimit: 999,
       downloadUrl: "assets/A GOOD FRIEND.pdf",
-      thumbnail: "assets/G0.jpg",
-      pages: Array.from({ length: 20 }, (_, i) => `assets/G${i}.jpg`),
+      thumbnail: "assets/a-good-friend-zkero-01.jpg",
+      pages: Array.from({ length: 20 }, (_, i) => `assets/a-good-friend-zkero-${String(i + 1).padStart(2, '0')}.jpg`),
       views: 5240,
       tags: ["a good friend porn comic", "sex comic free", "adult romance webtoon 18+", "uncensored hentai comic", "big ass porn comic", "xzkero"],
       createdAt: new Date().toISOString()
@@ -554,8 +554,8 @@
       price: 0,
       previewLimit: 999,
       downloadUrl: "assets/ENTW.pdf",
-      thumbnail: "assets/ENTW00.jpg",
-      pages: Array.from({ length: 18 }, (_, i) => `assets/ENTW${String(i).padStart(2, '0')}.jpg`),
+      thumbnail: "assets/the-wish-zkero-01.jpg",
+      pages: Array.from({ length: 18 }, (_, i) => `assets/the-wish-zkero-${String(i + 1).padStart(2, '0')}.jpg`),
       views: 4890,
       tags: ["the wish porn comic", "sex comic online", "hentai comic 18+", "uncensored adult webtoon", "couple sex comic", "xzkero"],
       createdAt: new Date().toISOString()
@@ -574,8 +574,8 @@
       paymentUrl: "https://mpago.la/2om6XKk",
       paypalUrl: "https://www.paypal.com/ncp/payment/RC4X5CV8S8WEL",
       downloadUrl: "assets/DONTTELLDAD.pdf",
-      thumbnail: "assets/L01.jpg",
-      pages: Array.from({ length: 34 }, (_, i) => `assets/L${String(i+1).padStart(2, '0')}.jpg`),
+      thumbnail: "assets/dont-tell-dad-en-zkero-01.jpg",
+      pages: Array.from({ length: 34 }, (_, i) => `assets/dont-tell-dad-en-zkero-${String(i + 1).padStart(2, '0')}.jpg`),
       views: 10350,
       tags: ["dont tell dad porn comic", "lemonade milftoon comic", "milf sex comic english", "incest porn comic", "adult webtoon 18+", "uncensored milftoon", "xzkero"],
       createdAt: new Date().toISOString()
@@ -595,8 +595,8 @@
       pixUrl: "https://xzkero.com/checkout-dont-tell-dad.html",
       landingUrl: "lemonade-pt.html",
       downloadUrl: "assets/DTDPT.pdf",
-      thumbnail: "assets/PL00.jpg",
-      pages: Array.from({ length: 35 }, (_, i) => `assets/PL${String(i).padStart(2, '0')}.jpg`),
+      thumbnail: "assets/dont-tell-dad-pt-zkero-01.jpg",
+      pages: Array.from({ length: 35 }, (_, i) => `assets/dont-tell-dad-pt-zkero-${String(i + 1).padStart(2, '0')}.jpg`),
       views: 10350,
       tags: ["dont tell dad hq porno", "quadrinhos adultos 18+", "hq erotica portugues", "milftoon lemonade pt", "hentai portugues sem censura", "xzkero"],
       createdAt: new Date().toISOString()
@@ -615,8 +615,8 @@
       paymentUrl: "https://mpago.la/1DtXktD",
       paypalUrl: "https://www.paypal.com/ncp/payment/FZCP8QGCGTTX2",
       downloadUrl: "assets/NO INTERNET COMPLETO.pdf",
-      thumbnail: "assets/0.jpg",
-      pages: ['assets/0.jpg', 'assets/ADICIONAL ESPAÑOL.jpg', ...Array.from({ length: 41 }, (_, i) => `assets/${i + 1}.jpg`)],
+      thumbnail: "assets/moms-secret-es-zkero-00.jpg",
+      pages: ['assets/moms-secret-es-zkero-00.jpg', 'assets/moms-secret-es-zkero-01.jpg', ...Array.from({ length: 41 }, (_, i) => `assets/moms-secret-es-zkero-${String(i + 2).padStart(2, '0')}.jpg`)],
       views: 10142,
       tags: ["moms secret comic porno", "comics porno gratis en espanol", "hentai espanol sin censura", "milftoon no internet espanol", "comic de sexo 18+", "xzkero"],
       createdAt: new Date().toISOString()
@@ -631,9 +631,9 @@
       description: "Bulma 3D uncensored Dragon Ball porn art and sex image on the spaceship to Namek. Free Dragon Ball Z 18+ hentai art on XZKERO.",
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
-      downloadUrl: "assets/bulma.jpg",
-      thumbnail: "assets/bulma.jpg",
-      pages: ['assets/bulma.jpg'],
+      downloadUrl: "assets/bulma-sexy-3d-hentai-zkero.jpg",
+      thumbnail: "assets/bulma-sexy-3d-hentai-zkero.jpg",
+      pages: ['assets/bulma-sexy-3d-hentai-zkero.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["bulma porn", "bulma 3d hentai", "dragon ball z 18+", "bulma sex art", "uncensored dragon ball hentai", "bulma namek 3d", "xzkero"],
@@ -649,9 +649,9 @@
       description: "Inoue Orihime 3D Bleach uncensored porn art and sex image in Hueco Mundo. Free Bleach 18+ adult hentai art on XZKERO.",
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
-      downloadUrl: "assets/inoue.jpg",
-      thumbnail: "assets/inoue.jpg",
-      pages: ['assets/inoue.jpg'],
+      downloadUrl: "assets/inoue-orihime-3d-hentai-zkero.jpg",
+      thumbnail: "assets/inoue-orihime-3d-hentai-zkero.jpg",
+      pages: ['assets/inoue-orihime-3d-hentai-zkero.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["orihime porn", "orihime hentai 3d", "bleach 18+", "orihime inoue sex art", "uncensored bleach hentai", "hueco mundo 3d", "xzkero"],
@@ -667,9 +667,9 @@
       description: "Nami 3D One Piece uncensored porn art and beach sex image. Free One Piece 18+ adult hentai art on XZKERO.",
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
-      downloadUrl: "assets/nami.jpg",
-      thumbnail: "assets/nami.jpg",
-      pages: ['assets/nami.jpg', 'assets/nami1.jpg'],
+      downloadUrl: "assets/nami-one-piece-3d-hentai-zkero-01.jpg",
+      thumbnail: "assets/nami-one-piece-3d-hentai-zkero-01.jpg",
+      pages: ['assets/nami-one-piece-3d-hentai-zkero-01.jpg', 'assets/nami-one-piece-3d-hentai-zkero-02.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["nami porn", "nami 3d hentai", "one piece 18+", "nami sex art", "uncensored one piece hentai", "nami beach 3d", "xzkero"],
@@ -685,8 +685,8 @@
       description: "Nami exercising 3D animation uncensored One Piece porn video and sex animation. Free One Piece 18+ hentai video on XZKERO.",
       isPaid: false,                             // false = Gratis, true = Premium ($1)
       price: 0,
-      thumbnail: "assets/namivideo.webp",   // Imagen de portada (guardada en assets/)
-      videoUrl: "assets/nami.mp4",           // 👈 Ruta de tu archivo MP4 o enlace directo
+      thumbnail: "assets/nami-exercising-3d-hentai-zkero-thumb.webp",   // Imagen de portada (guardada en assets/)
+      videoUrl: "assets/nami-exercising-3d-hentai-zkero.mp4",           // 👈 Ruta de tu archivo MP4 o enlace directo
       views: 3100,
       tags: ["nami porn video", "nami 3d animation 18+", "one piece hentai video", "uncensored sex animation", "nami exercising video", "xzkero"],
       createdAt: new Date().toISOString()
@@ -701,9 +701,9 @@
       description: "Tsunade 3D Naruto uncensored porn art and bed sex image. Free Naruto 18+ adult hentai art on XZKERO.",
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
-      downloadUrl: 'assets/tsunade.jpg',
-      thumbnail: "assets/tsunade.jpg",
-      pages: ['assets/tsunade.jpg', 'assets/tsunade1.jpg'],
+      downloadUrl: 'assets/tsunade-naruto-3d-hentai-zkero-01.jpg',
+      thumbnail: "assets/tsunade-naruto-3d-hentai-zkero-01.jpg",
+      pages: ['assets/tsunade-naruto-3d-hentai-zkero-01.jpg', 'assets/tsunade-naruto-3d-hentai-zkero-02.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["tsunade porn", "tsunade 3d hentai", "naruto 18+", "tsunade sex art", "uncensored naruto hentai", "tsunade milf 3d", "xzkero"],
@@ -719,9 +719,9 @@
       description: "Lucy Heartfilia 3D Fairy Tail uncensored porn art and bed sex image. Free Fairy Tail 18+ adult hentai art on XZKERO.",
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
-      downloadUrl: 'assets/lucy.jpg',
-      thumbnail: "assets/lucy.jpg",
-      pages: ['assets/lucy.jpg'],
+      downloadUrl: 'assets/lucy-heartfilia-3d-hentai-zkero.jpg',
+      thumbnail: "assets/lucy-heartfilia-3d-hentai-zkero.jpg",
+      pages: ['assets/lucy-heartfilia-3d-hentai-zkero.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["lucy heartfilia porn", "lucy 3d hentai", "fairy tail 18+", "lucy heartfilia sex art", "uncensored fairy tail hentai", "xzkero"],
@@ -737,9 +737,9 @@
       description: "Lucy Heartfilia beach 3D Fairy Tail uncensored porn art and bikini sex image. Free Fairy Tail 18+ adult hentai art on XZKERO.",
       isPaid: false,      // false = Gratis, true = Premium ($1)
       price: 0,
-      downloadUrl: 'assets/lucy1.jpg',
-      thumbnail: "assets/lucy1.jpg",
-      pages: ['assets/lucy1.jpg'],
+      downloadUrl: 'assets/lucy-at-the-beach-3d-hentai-zkero.jpg',
+      thumbnail: "assets/lucy-at-the-beach-3d-hentai-zkero.jpg",
+      pages: ['assets/lucy-at-the-beach-3d-hentai-zkero.jpg'],
       views: 1200,
         // 🏷️ AQUÍ AGREGAS TODAS LAS ETIQUETAS QUE QUIERAS:
       tags: ["lucy heartfilia beach porn", "lucy bikini 3d hentai", "fairy tail 18+", "lucy sex art beach", "uncensored fairy tail hentai", "xzkero"],
@@ -1050,7 +1050,7 @@
         ? `¿Quieres ver cómo continúa esta historia? Apoya mi trabajo en mis páginas privadas para desbloquear la Parte ${partNum} sin censura, acceso anticipado y contenido extra en HD.`
         : `Want to see what happens next? Support my work on my private pages to unlock Part ${partNum} uncensored, early access releases, and exclusive HD bonus content.`);
 
-    const thumbUrl = (chapter && chapter.thumbnail) ? chapter.thumbnail : (item && item.thumbnail ? item.thumbnail : 'assets/SM300.jpg');
+    const thumbUrl = (chapter && chapter.thumbnail) ? chapter.thumbnail : (item && item.thumbnail ? item.thumbnail : 'assets/super-moms-help-zkero-p3-vip.jpg');
 
     const backdrop = document.createElement('div');
     backdrop.id = 'xzkero-exclusive-part-modal';
@@ -2486,9 +2486,16 @@ function openFullpageComicReader(item, chapterIndex = null) {
       const txtCatalog = isPt ? 'Catálogo' : (isEn ? 'Catalog' : 'Catálogo');
       const txtChapters = isVideoSeries ? (isPt ? 'Partes' : (isEn ? 'Parts' : 'Partes')) : (isPt ? 'Capítulos' : (isEn ? 'Chapters' : 'Capítulos'));
       const txtPagesWord = isPt ? 'páginas' : (isEn ? 'pages' : 'páginas');
-      const txtReadLatest = isVideoSeries ? (isPt ? 'Assistir Parte' : (isEn ? 'Watch Part' : 'Ver Parte')) : (isPt ? 'Ler Parte' : (isEn ? 'Read Part' : 'Leer Parte'));
-
-      const latestChapter = [...chapters].reverse().find(ch => !ch.isExclusive) || chapters[0];
+      const txtReadNow = isVideoSeries ? (isPt ? 'Assistir Agora' : (isEn ? 'Watch Now' : 'Ver Ahora')) : (isPt ? 'Ler Agora' : (isEn ? 'Read Now' : 'Leer Ahora'));
+      const catLabel = isVideoSeries ? 'Videos' : (item.type === 'image' ? 'Images' : 'Comics');
+      const genreLabel = item.genre || 'Adult';
+      const rawTags = Array.isArray(item.tags) ? item.tags : [];
+      const cleanTags = rawTags
+        .filter(t => t && !/xzkero|patreon/i.test(t))
+        .slice(0, 9)
+        .map(t => t.replace(/\b\w/g, l => l.toUpperCase()));
+      const totalFreeCount = chapters.filter(ch => !ch.isExclusive).length;
+      const totalPages = chapters.reduce((acc, ch) => acc + (ch.pageCount || (Array.isArray(ch.pages) ? ch.pages.length : 0)), 0);
 
       return `
         <div class="chapters-hub-page" style="min-height: 100vh; background: var(--bg-dark); color: var(--text-main); position: relative; padding-bottom: 60px;">
@@ -2509,45 +2516,49 @@ function openFullpageComicReader(item, chapterIndex = null) {
           </header>
 
           <div class="chapters-hub-container">
-            <!-- Comic Info Hero -->
-            <div class="chapters-hero-box">
-              <img src="${item.thumbnail}" alt="${item.title}" class="chapters-hero-cover" />
-              <div style="flex: 1 1 260px;">
-                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.5rem;">
-                  <span class="media-badge ${item.type}">${item.type.toUpperCase()}</span>
-                  <span class="price-tag" style="background: rgba(168,85,247,0.25); color: #c084fc; border: 1px solid rgba(168,85,247,0.4); font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; font-weight: 700;">
-                    ${item.language === 'en' ? '🇺🇸 EN' : (item.language === 'pt' ? '🇧🇷 PT' : (item.language === 'es' ? '🇪🇸 ES' : '🌐 ALL'))}
-                  </span>
-                  <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">${item.genre || 'Comic'} • ${item.author || 'Zkero'}</span>
-                </div>
-                <h1 style="font-size: 1.65rem; font-weight: 900; color: #fff; margin: 0 0 0.5rem 0;">${item.title}</h1>
-                <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; margin-bottom: 1rem;">${item.description}</p>
-                ${latestChapter ? `
-                  <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
-                    <button type="button" class="btn-primary hub-open-part-btn" data-part="${latestChapter.part}" style="padding: 0.65rem 1.2rem; font-size: 0.92rem; font-weight: 800; cursor: pointer;">
-                      <i class="${isVideoSeries ? 'ph-play-circle-bold' : 'ph-book-open-bold'}"></i> ${txtReadLatest} ${latestChapter.part} ${isVideoSeries ? (latestChapter.duration ? `(${latestChapter.duration} · HD)` : '(1080p HD)') : `(${latestChapter.pageCount || (latestChapter.pages ? latestChapter.pages.length : 0)} ${txtPagesWord})`}
-                    </button>
-                    <button type="button" class="btn-secondary hub-open-part-btn" data-part="1" style="padding: 0.65rem 1.1rem; font-size: 0.9rem; font-weight: 700; cursor: pointer;">
-                      ${txtReadLatest} 1
-                    </button>
-                  </div>
-                ` : ''}
-              </div>
-            </div>
-
             ${showAds ? `
-              <div style="width: 100%; max-width: 900px; margin: 0 auto 1.75rem auto; text-align: center;">
-                <span style="font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block;">SPONSORED BANNERS</span>
-                <div style="display: flex; align-items: center; justify-content: center; gap: 1.25rem; flex-wrap: wrap;">
-                  <div style="flex: 1 1 300px; max-width: 320px; overflow: hidden; background: rgba(0,0,0,0.3); padding: 0.5rem; border-radius: 10px; border: 1px solid rgba(163,230,53,0.2);">
-                    <ins class="eas6a97888e2" data-zoneid="6014788"></ins>
-                  </div>
-                  <div style="flex: 1 1 300px; max-width: 320px; overflow: hidden; background: rgba(0,0,0,0.3); padding: 0.5rem; border-radius: 10px; border: 1px solid rgba(163,230,53,0.2);">
-                    <ins class="eas6a97888e2" data-zoneid="6014788"></ins>
-                  </div>
+              <!-- Top Sponsored Banners ABOVE Header -->
+              <div class="gc-ads-row">
+                <span class="gc-ads-label">SPONSORED BANNERS</span>
+                <div class="gc-ads-flex">
+                  <div class="gc-ad-box"><ins class="eas6a97888e2" data-zoneid="6014788"></ins></div>
+                  <div class="gc-ad-box"><ins class="eas6a97888e2" data-zoneid="6014788"></ins></div>
                 </div>
               </div>
             ` : ''}
+
+            <!-- Breadcrumb -->
+            <nav class="gc-breadcrumb" aria-label="Breadcrumb">
+              <a href="./" class="gc-breadcrumb-home">Home</a> <span>/</span>
+              <span>Categories</span> <span>/</span>
+              <span>${catLabel}</span> <span>/</span>
+              <span>${genreLabel}</span> <span>/</span>
+              <span class="gc-crumb-current">${item.title}</span>
+            </nav>
+
+            <!-- GoldenComics-Style Hero Box -->
+            <div class="chapters-hero-box">
+              <div class="chapters-hero-left">
+                <img src="${item.thumbnail}" alt="${item.title} — Zkero ${isVideoSeries ? 'Porn Video & Hentai' : 'Porn Comic & Hentai'}" class="chapters-hero-cover" />
+                ${chapters.length > 0 ? `
+                  <button type="button" class="gc-read-now-btn hub-open-part-btn" data-part="1">
+                    <i class="${isVideoSeries ? 'ph-play-fill' : 'ph-book-open-bold'}"></i> ${txtReadNow}
+                  </button>
+                ` : ''}
+              </div>
+              <div class="chapters-hero-info">
+                <h1 class="gc-hero-title">${item.title}</h1>
+                <div class="gc-meta-list">
+                  <div class="gc-meta-row"><span class="gc-meta-label">📅 Updated:</span> <span>December 27, 2026</span></div>
+                  <div class="gc-meta-row"><span class="gc-meta-label">📁 Categories:</span> <span class="gc-pill">${catLabel}</span> <span class="gc-pill">${genreLabel}</span></div>
+                  ${cleanTags.length > 0 ? `<div class="gc-meta-row"><span class="gc-meta-label">🏷 Tags:</span> ${cleanTags.map(t => `<span class="gc-pill">${t}</span>`).join(' ')}</div>` : ''}
+                  <div class="gc-meta-row"><span class="gc-meta-label">👤 Artist:</span> <span class="gc-pill artist">${item.author || 'Zkero'}</span></div>
+                  <div class="gc-meta-row"><span class="gc-meta-label">${isVideoSeries ? '🎬 Parts:' : '🖼 Pages:'}</span> <span>${isVideoSeries ? `${totalFreeCount} Free HD · ${chapters.length} Total` : `${totalPages} ${txtPagesWord} (${chapters.length} Parts)`}</span></div>
+                  <div class="gc-meta-row"><span class="gc-meta-label">👁 Views:</span> <span>${(item.views || 0).toLocaleString()}</span></div>
+                </div>
+                <p class="gc-synopsis">${item.description}</p>
+              </div>
+            </div>
 
             <!-- Chapters List Header -->
             <div class="chapters-section-header">
@@ -2562,7 +2573,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
               ${chapters.map(ch => `
                 <a href="?${getItemQueryKey(item)}=${item.id}&part=${ch.part}" class="chapter-hub-card" data-part="${ch.part}">
                   <div class="chapter-hub-thumb-wrap">
-                    <img src="${ch.thumbnail}" alt="${item.title} ${ch.title}" class="chapter-hub-thumb ${ch.isBlurred || ch.isExclusive ? 'is-blurred' : ''}" />
+                    <img src="${ch.thumbnail}" alt="${item.title} ${ch.title} — Zkero Hentai" class="chapter-hub-thumb ${ch.isBlurred || ch.isExclusive ? 'is-blurred' : ''}" />
                     ${ch.isExclusive ? `
                       <div class="chapter-lock-center">
                         <span class="chapter-lock-icon"><i class="ph-lock-key-bold"></i></span>
@@ -2584,6 +2595,17 @@ function openFullpageComicReader(item, chapterIndex = null) {
                 </a>
               `).join('')}
             </div>
+
+            ${showAds ? `
+              <!-- Bottom Sponsored Banners BELOW Chapters & BEFORE Socials -->
+              <div class="gc-ads-row" style="margin-top: 2.25rem;">
+                <span class="gc-ads-label">SPONSORED ADS</span>
+                <div class="gc-ads-flex">
+                  <div class="gc-ad-box" style="max-width: 420px;"><ins class="eas6a97888e37" data-zoneid="6015136"></ins></div>
+                  <div class="gc-ad-box" style="max-width: 420px;"><ins class="eas6a97888e2" data-zoneid="6014788"></ins></div>
+                </div>
+              </div>
+            ` : ''}
 
             <!-- Social Follow Block -->
             <div class="social-share-block" style="width: 100%; max-width: 600px; margin: 2.5rem auto 0 auto; background: rgba(0,0,0,0.5); border: 1px solid rgba(163,230,53,0.35); border-radius: 14px; padding: 1.25rem; text-align: center; backdrop-filter: blur(8px);">
@@ -2625,6 +2647,9 @@ function openFullpageComicReader(item, chapterIndex = null) {
       if (backBtn) backBtn.onclick = goBackToCatalog;
       const closeBtn = root.querySelector('#chapters-close-x-btn');
       if (closeBtn) closeBtn.onclick = goBackToCatalog;
+      root.querySelectorAll('.gc-breadcrumb-home').forEach(a => {
+        a.onclick = (e) => { e.preventDefault(); goBackToCatalog(); };
+      });
 
       root.querySelectorAll('.chapter-hub-card, .hub-open-part-btn').forEach(el => {
         el.onclick = (e) => {
@@ -2737,21 +2762,34 @@ function openFullpageComicReader(item, chapterIndex = null) {
             </header>
 
             <!-- Video Player Body -->
-            <div style="max-width: 1000px; width: 100%; margin: 1.5rem auto; padding: 0 1rem; text-align: center; box-sizing: border-box;">
+            <div style="max-width: 960px; width: 100%; margin: 1rem auto; padding: 0 1rem; text-align: center; box-sizing: border-box;">
               ${showAds ? `
-                <!-- Sponsored Banners Side-by-Side ABOVE Video Player -->
-                <div style="width: 100%; max-width: 900px; margin: 0 auto 1.5rem auto; text-align: center;">
-                  <span style="font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block;">SPONSORED ADS</span>
-                  <div style="display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap;">
-                    <div style="flex: 1 1 320px; max-width: 420px; width: 100%; background: rgba(0,0,0,0.4); padding: 0.75rem; border-radius: 12px; border: 1px solid rgba(163,230,53,0.3);">
-                      <ins class="eas6a97888e37" data-zoneid="6015136"></ins>
-                    </div>
-                    <div style="flex: 1 1 320px; max-width: 420px; width: 100%; background: rgba(0,0,0,0.4); padding: 0.75rem; border-radius: 12px; border: 1px solid rgba(163,230,53,0.3); overflow: hidden;">
-                      <ins class="eas6a97888e2" data-zoneid="6014788"></ins>
-                    </div>
+                <!-- Top Sponsored Banners ABOVE Header -->
+                <div class="gc-ads-row">
+                  <span class="gc-ads-label">SPONSORED BANNERS</span>
+                  <div class="gc-ads-flex">
+                    <div class="gc-ad-box"><ins class="eas6a97888e2" data-zoneid="6014788"></ins></div>
+                    <div class="gc-ad-box"><ins class="eas6a97888e2" data-zoneid="6014788"></ins></div>
                   </div>
                 </div>
               ` : ''}
+
+              <!-- GoldenComics-Style Compact Header -->
+              <div class="chapters-hero-box" style="margin-bottom: 1.5rem;">
+                <div class="chapters-hero-left" style="width: 170px;">
+                  <img src="${activePosterUrl}" alt="${item.title} — Zkero Porn Video & Hentai" class="chapters-hero-cover" />
+                </div>
+                <div class="chapters-hero-info">
+                  <h1 class="gc-hero-title" style="font-size: 1.45rem;">${item.title}${activeChapter ? ` — ${activeChapter.shortTitle || activeChapter.title}` : ''}</h1>
+                  <div class="gc-meta-list">
+                    <div class="gc-meta-row"><span class="gc-meta-label">📅 Updated:</span> <span>December 27, 2026</span></div>
+                    <div class="gc-meta-row"><span class="gc-meta-label">📁 Categories:</span> <span class="gc-pill">Videos</span> <span class="gc-pill">${item.genre || 'Drama'}</span></div>
+                    <div class="gc-meta-row"><span class="gc-meta-label">👤 Artist:</span> <span class="gc-pill artist">${item.author || 'Zkero'}</span></div>
+                    <div class="gc-meta-row"><span class="gc-meta-label">👁 Views:</span> <span>${(activeChapter ? (activeChapter.views || item.views || 0) : (item.views || 0)).toLocaleString()}</span></div>
+                  </div>
+                  <p class="gc-synopsis">${item.description}</p>
+                </div>
+              </div>
 
               <!-- Video Player Container -->
               <div style="position: relative; width: 100%; border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); background: #000; box-shadow: 0 15px 50px rgba(0,0,0,0.8);">
@@ -2868,10 +2906,37 @@ function openFullpageComicReader(item, chapterIndex = null) {
             </div>
           </header>
 
+          <!-- Top Sponsored Banners BEFORE Comic/Image Header -->
+          ${showAds ? `
+            <div class="gc-ads-row" style="padding: 0 1rem; margin-top: 1rem;">
+              <span class="gc-ads-label">SPONSORED BANNERS</span>
+              <div class="gc-ads-flex">
+                <div class="gc-ad-box"><ins class="eas6a97888e2" data-zoneid="6014788"></ins></div>
+                <div class="gc-ad-box"><ins class="eas6a97888e2" data-zoneid="6014788"></ins></div>
+              </div>
+            </div>
+          ` : ''}
+
           <!-- Main Reader View (Webtoon or Paginated) -->
           ${this.readerMode === 'webtoon' ? `
             <div class="webtoon-scroll-container" id="webtoon-container">
               <div class="webtoon-page-wrapper">
+                <!-- GoldenComics-Style Compact Comic Header -->
+                <div class="chapters-hero-box" style="width: 100%; margin-bottom: 1.35rem;">
+                  <div class="chapters-hero-left" style="width: 155px;">
+                    <img src="${(activeChapter && activeChapter.thumbnail) || item.thumbnail}" alt="${item.title} — Zkero Porn Comic & Hentai" class="chapters-hero-cover" />
+                  </div>
+                  <div class="chapters-hero-info">
+                    <h1 class="gc-hero-title" style="font-size: 1.4rem;">${item.title}${activeChapter ? ` — ${activeChapter.shortTitle || activeChapter.title}` : ''}</h1>
+                    <div class="gc-meta-list">
+                      <div class="gc-meta-row"><span class="gc-meta-label">📅 Updated:</span> <span>December 27, 2026</span></div>
+                      <div class="gc-meta-row"><span class="gc-meta-label">📁 Categories:</span> <span class="gc-pill">${item.type === 'image' ? 'Images' : 'Comics'}</span> <span class="gc-pill">${item.genre || 'Adult'}</span></div>
+                      <div class="gc-meta-row"><span class="gc-meta-label">👤 Artist:</span> <span class="gc-pill artist">${item.author || 'Zkero'}</span></div>
+                      <div class="gc-meta-row"><span class="gc-meta-label">🖼 Pages:</span> <span>${pages.length}</span></div>
+                    </div>
+                    <p class="gc-synopsis">${item.description}</p>
+                  </div>
+                </div>
                 ${pages.map((pageUrl, idx) => {
                   if (isLocked && idx >= previewLimit) {
                     if (idx === previewLimit) {
@@ -2909,26 +2974,22 @@ function openFullpageComicReader(item, chapterIndex = null) {
                     return '';
                   }
                   return `
-                    ${(idx === 0 && showAds) ? `
-                      <!-- 2 Side-by-Side Banners before Page 1 -->
-                      <div style="width: 100%; max-width: 900px; margin: 1.25rem auto 1.5rem auto; text-align: center;">
-                        <span style="font-size: 0.65rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; display: block;">SPONSORED BANNERS</span>
-                        <div style="display: flex; align-items: center; justify-content: center; gap: 1.25rem; flex-wrap: wrap;">
-                          <div style="flex: 1 1 300px; max-width: 320px; overflow: hidden; background: rgba(0,0,0,0.3); padding: 0.5rem; border-radius: 10px; border: 1px solid rgba(163,230,53,0.2);">
-                            <ins class="eas6a97888e2" data-zoneid="6014788"></ins>
-                          </div>
-                          <div style="flex: 1 1 300px; max-width: 320px; overflow: hidden; background: rgba(0,0,0,0.3); padding: 0.5rem; border-radius: 10px; border: 1px solid rgba(163,230,53,0.2);">
-                            <ins class="eas6a97888e2" data-zoneid="6014788"></ins>
-                          </div>
-                        </div>
-                      </div>
-                    ` : ''}
                     <div style="width:100%; position:relative; display:flex; flex-direction:column; align-items:flex-end;" id="page-elem-${idx}">
-                      <img src="${pageUrl}" class="webtoon-page-img" alt="${txtPageWord} ${idx + 1}" loading="lazy" />
+                      <img src="${pageUrl}" class="webtoon-page-img" alt="${item.title} — Uncensored Porn Comic &amp; Hentai by Zkero — ${txtPageWord} ${idx + 1}" loading="lazy" />
                       <div style="margin-top:6px; margin-right:4px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); color:rgba(255,255,255,0.65); font-size:0.72rem; font-weight:600; padding:2px 8px; border-radius:4px;">
                         ${isEn ? 'Page' : 'Pág'} ${idx + 1} / ${pages.length}
                       </div>
                     </div>
+                    ${(showAds && pages.length > 10 && idx === Math.floor(pages.length / 2) - 1) ? `
+                      <!-- Midpoint 2 Sponsored Banners (comics > 10 pages) -->
+                      <div class="gc-ads-row" style="margin: 1.5rem auto;">
+                        <span class="gc-ads-label">SPONSORED BANNERS</span>
+                        <div class="gc-ads-flex">
+                          <div class="gc-ad-box"><ins class="eas6a97888e2" data-zoneid="6014788"></ins></div>
+                          <div class="gc-ad-box"><ins class="eas6a97888e2" data-zoneid="6014788"></ins></div>
+                        </div>
+                      </div>
+                    ` : ''}
                     ${(showAds && idx === pages.length - 1) ? `
                       <!-- End of Comic Ads: Outstream Video + Banner side-by-side -->
                       <div style="width: 100%; max-width: 900px; margin: 2rem auto 1rem auto; text-align: center;">
@@ -2952,7 +3013,7 @@ function openFullpageComicReader(item, chapterIndex = null) {
                         <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.25rem;">
                           ${txtThanksDesc}
                         </p>
-                        <a href="${item.downloadUrl || 'assets/L00.jpg'}" download target="_blank" class="btn-primary" style="display: inline-flex; justify-content: center; background: linear-gradient(135deg, #10b981, #06b6d4); text-decoration: none; padding: 0.85rem 1.5rem; font-size: 1rem; font-weight: 700; border: none;">
+                        <a href="${item.downloadUrl || 'assets/dont-tell-dad-en-zkero-01.jpg'}" download target="_blank" class="btn-primary" style="display: inline-flex; justify-content: center; background: linear-gradient(135deg, #10b981, #06b6d4); text-decoration: none; padding: 0.85rem 1.5rem; font-size: 1rem; font-weight: 700; border: none;">
                           <i class="ph-download-simple"></i> ${txtDownloadFull}
                         </a>
                       </div>
