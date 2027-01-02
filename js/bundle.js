@@ -26,6 +26,24 @@
   // =========================================================================
   const COMICS_CATALOG = [
     {
+      id: "night-with-rangiku",
+      title: "NIGHT WITH RANGIKU",
+      language: "en",
+      type: "comic",
+      genre: "Anime",
+      author: "Zkero",
+      description: "Night With Rangiku is an uncensored 10-page Bleach porn comic and hentai story by Zkero featuring Rangiku Matsumoto and Hanataro Yamada in crisp full-color anime style. Read all 10 HD pages free online on Xzkero.",
+      isPaid: false,
+      price: 0,
+      previewLimit: 999,
+      downloadUrl: "assets/night-with-rangiku-bleach-hentai-zkero-01.jpg",
+      thumbnail: "assets/night-with-rangiku-bleach-hentai-zkero-01.jpg",
+      pages: Array.from({ length: 10 }, (_, i) => `assets/night-with-rangiku-bleach-hentai-zkero-${String(i + 1).padStart(2, '0')}.jpg`),
+      views: 1250,
+      tags: ["night with rangiku", "rangiku matsumoto porn", "rangiku hentai", "rangiku bleach porn comic", "hanataro bleach", "rangiku x hanataro", "bleach porn comic", "bleach hentai", "big tits", "milf", "anime", "full color", "uncensored", "zkero", "xzkero"],
+      createdAt: new Date().toISOString()
+    },
+    {
       id: "my-best-friends-mom",
       title: "MY BEST FRIEND'S MOM",
       language: "en",
